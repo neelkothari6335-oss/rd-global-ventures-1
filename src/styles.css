@@ -38,3 +38,90 @@ a:active,button:active{transform:scale(.985)}button,a{-webkit-tap-highlight-colo
 .career-form .btn{align-self:flex-start;min-width:170px}
 @media(max-width:800px){.careers-layout{grid-template-columns:1fr;gap:35px}.dholera-times-panel{padding:32px 24px}.logo{width:65px;height:60px}.logo img{width:62px;height:52px}}
 @media(prefers-reduced-motion:reduce){.whatsapp-float{animation:none}.page-hero,.page-hero .container{animation:none}}
+
+
+/* Enlarged full RD Global Ventures wordmark in the desktop and mobile headers */
+.site-header {
+  min-height: 118px;
+  height: auto;
+  gap: 24px;
+}
+
+.logo {
+  width: 250px;
+  height: 104px;
+  flex: 0 0 250px;
+  overflow: visible;
+}
+
+.logo img {
+  width: 240px;
+  height: 96px;
+  max-width: none;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.desktop-nav {
+  gap: clamp(10px, 1.15vw, 21px);
+}
+
+@media (max-width: 1250px) and (min-width: 801px) {
+  .site-header {
+    gap: 14px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .logo {
+    width: 205px;
+    flex-basis: 205px;
+  }
+  .logo img {
+    width: 198px;
+    height: 82px;
+  }
+  .desktop-nav {
+    gap: 10px;
+  }
+  .desktop-nav a {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 800px) {
+  .site-header {
+    min-height: 88px;
+    height: auto;
+    padding: 8px 20px;
+  }
+  .logo {
+    width: min(68vw, 225px);
+    height: 70px;
+    flex: 0 1 min(68vw, 225px);
+  }
+  .logo img {
+    width: 100%;
+    height: 68px;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .menu-toggle {
+    flex: 0 0 auto;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 540px) {
+  .site-header {
+    min-height: 78px;
+    padding: 6px 16px;
+  }
+  .logo {
+    width: min(70vw, 205px);
+    height: 62px;
+    flex-basis: min(70vw, 205px);
+  }
+  .logo img {
+    height: 60px;
+  }
+}
