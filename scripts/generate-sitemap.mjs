@@ -1,0 +1,16 @@
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { parse } from 'yaml';
+const base='https://rdglobalventures.com';
+const routes=['/','/about','/services','/industries','/vision','/careers','/dholera-sir','/dholera-times','/blog','/faqs','/contact','/privacy','/terms','/disclaimer','/cookie-policy'];
+for (const [folder,route] of [['src/content/blog','/blog/'],['src/content/dholera-times','/dholera-times/']]) {
+  for (const file of await readdir(folder)) {
+    if (!file.endsWith('.md')) continue;
+    const raw=await readFile(`${folder}/${file}`,'utf8');
+    const match=raw.match(/^---\s*\n([\s\S]*?)\n---/);
+    const data=match?parse(match[1])||{}:{};
+    if (data.draft===true) continue;
+    routes.push(route+file.replace(/\.md$/,''));
+  }
+}
+const urls=routes.map(path=>`  <url><loc>${base}${path==='/'?'/':path}</loc></url>`).join('\n');
+await writeFile('public/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);

@@ -1,0 +1,27 @@
+{
+  "name": "rd-global-ventures",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "scripts": {
+    "prebuild": "node scripts/generate-sitemap.mjs",
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "postbuild": "node scripts/prerender.mjs"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.0.4",
+    "vite": "^7.1.7",
+    "typescript": "^5.9.3",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-router-dom": "^7.9.4",
+    "framer-motion": "^12.23.24",
+    "lucide-react": "^0.468.0",
+    "yaml": "^2.8.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {}
+}
