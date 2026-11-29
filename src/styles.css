@@ -97,3 +97,25 @@ a:active,button:active{transform:scale(.985)}button,a{-webkit-tap-highlight-colo
     height: 54px;
   }
 }
+
+/* Increase desktop navigation link text by one size step */
+.desktop-nav a {
+  font-size: 14px;
+}
+
+/* Slightly tighter gaps keep all navigation items on one line */
+.desktop-nav {
+  gap: clamp(8px, 0.9vw, 16px);
+}
+
+@media (min-width: 801px) and (max-width: 1100px) {
+  .desktop-nav a {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 800px) {
+  .mobile-nav a {
+    font-size: 16px;
+  }
+}
