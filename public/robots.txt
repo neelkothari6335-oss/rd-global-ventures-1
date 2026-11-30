@@ -1,4 +1,7 @@
+
 User-agent: *
 Allow: /
+
 Disallow: /admin/
-Sitemap: https://rdglobalventures.com/sitemap.xml
+
+Sitemap: https://www.rdglobalventures.com/sitemap.xml
