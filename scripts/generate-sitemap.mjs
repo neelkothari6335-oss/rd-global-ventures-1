@@ -2,7 +2,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { parse } from 'yaml';
 const base='https://www.rdglobalventures.com';
 const app=await readFile('src/App.jsx','utf8');
-const routes=[...app.matchAll(/<Route\\s+path="([^"]+)"/g)].map(([,path])=>path).filter(path=>!path.includes(':')&&!path.includes('*'));
+const routes=[...app.matchAll(/<Route\s+path="([^"]+)"/g)].map(([,path])=>path).filter(path=>!path.includes(':')&&!path.includes('*'));
 for (const [folder,route] of [['src/content/blog','/blog/'],['src/content/dholera-times','/dholera-times/']]) {
   for (const file of await readdir(folder)) {
     if (!file.endsWith('.md')) continue;
