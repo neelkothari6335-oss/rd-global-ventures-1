@@ -1,7 +1,8 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { parse } from 'yaml';
 const base='https://www.rdglobalventures.com';
-const routes=['/','/about','/services','/industries','/vision','/careers','/dholera-sir','/dholera-times','/blog','/faqs','/contact','/privacy','/terms','/disclaimer','/cookie-policy'];
+const app=await readFile('src/App.jsx','utf8');
+const routes=[...app.matchAll(/<Route\\s+path="([^"]+)"/g)].map(([,path])=>path).filter(path=>!path.includes(':')&&!path.includes('*'));
 for (const [folder,route] of [['src/content/blog','/blog/'],['src/content/dholera-times','/dholera-times/']]) {
   for (const file of await readdir(folder)) {
     if (!file.endsWith('.md')) continue;
@@ -14,5 +15,6 @@ for (const [folder,route] of [['src/content/blog','/blog/'],['src/content/dholer
 }
 const dholeraIndex=JSON.parse(await readFile('src/content/dholera-times/articles.json','utf8'));
 for (const item of dholeraIndex) if (item.draft!==true) routes.push('/dholera-times/'+item.slug);
-const urls=routes.map(path=>`  <url><loc>${base}${path==='/'?'/':path}</loc></url>`).join('\n');
+const uniqueRoutes=[...new Set(routes)];
+const urls=uniqueRoutes.map(path=>`  <url><loc>${base}${path==='/'?'/':path}</loc></url>`).join('\n');
 await writeFile('public/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
