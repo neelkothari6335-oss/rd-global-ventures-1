@@ -91,5 +91,5 @@ jobs:
             --request PUT \
             --header "Authorization: Bearer ${GOOGLE_ACCESS_TOKEN}" \
             --header "Content-Length: 0" \
-            "https://www.googleapis.com/webmasters/v3/sites/https%3A%2F%2Fwww.rdglobalventures.com%2F/sitemaps/https%3A%2F%2Fwww.rdglobalventures.com%2Fsitemap.xml"
+            "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Ardglobalventures.com/sitemaps/https%3A%2F%2Fwww.rdglobalventures.com%2Fsitemap.xml"
           echo "Google Search Console accepted the sitemap submission request."
