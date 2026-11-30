@@ -167,12 +167,13 @@ export function Reveal({children,className='',delay=0}){
   </motion.div>;
 }
 
-export function PageHero({eyebrow,title,desc,image}){
-  return <section className="page-hero" style={image?{backgroundImage:`linear-gradient(90deg,rgba(9,20,30,.92),rgba(9,20,30,.38)),url(${image})`}:{}}>
+export function PageHero({eyebrow,title,desc,image,watermark=false}){
+  return <section className={`page-hero${watermark?" page-hero-watermarked":""}`} style={image?{backgroundImage:`linear-gradient(90deg,rgba(9,20,30,.92),rgba(9,20,30,.38)),url(${image})`}:{}}>
     <div className="container">
       <span className="eyebrow">{eyebrow}</span>
       <h1>{title}</h1>
       {desc&&<p>{desc}</p>}
     </div>
+    {watermark&&<img className="page-hero-watermark" src="/assets/rdgv-footer-logo-white.png" alt="" aria-hidden="true"/>}
   </section>;
 }

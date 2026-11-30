@@ -153,3 +153,11 @@ a:active,button:active{transform:scale(.985)}button,a{-webkit-tap-highlight-colo
     grid-column: auto;
   }
 }
+
+
+/* Editorial photography and subtle RD Global Ventures logo watermark */
+.article-image{position:relative}
+.article-image .article-watermark{position:absolute;right:18px;top:16px;width:116px;height:auto;max-height:42px;object-fit:contain;opacity:.88;filter:drop-shadow(0 2px 7px rgba(0,0,0,.55));z-index:2;pointer-events:none}
+.page-hero{position:relative}
+.page-hero-watermark{position:absolute;right:max(28px,calc((100vw - 1240px)/2));bottom:28px;width:150px;max-height:54px;object-fit:contain;opacity:.88;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6));pointer-events:none}
+@media(max-width:640px){.article-image .article-watermark{width:92px;right:12px;top:12px}.page-hero-watermark{right:18px;bottom:18px;width:112px}}

@@ -7,7 +7,7 @@ author: "RD Global Ventures"
 cover: "/assets/ai-business-automation-hero.webp"
 cover_alt: "Digital content planning and AI-powered business automation workspace"
 tags: [Content Strategy, SEO, Social Media]
-featured: false
+featured: true
 ---
 
 A business content engine is more than a calendar of social posts. It is a repeatable process for identifying customer questions, creating useful answers, reviewing accuracy and distributing each idea in the formats people prefer.
