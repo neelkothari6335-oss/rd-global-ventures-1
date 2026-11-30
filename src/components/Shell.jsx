@@ -77,7 +77,7 @@ export function Footer(){
           <a href="https://www.instagram.com/rdglobal_ventures/" target="_blank" rel="noreferrer"><Instagram/></a>
           <a href="https://www.linkedin.com/company/rd-globalventures/" target="_blank" rel="noreferrer"><Linkedin/></a>
           <a href="https://wa.me/919998817831" target="_blank" rel="noreferrer" aria-label="WhatsApp">
-            <img className="social-whatsapp" src={assetPath("assets/whatsapp-icon.svg")} alt="WhatsApp"/>
+            <img className="social-whatsapp" src={assetPath("assets/whatsapp-icon.svg")} alt="WhatsApp chat"/>
           </a>
         </div>
       </div>
@@ -174,6 +174,6 @@ export function PageHero({eyebrow,title,desc,image,watermark=false}){
       <h1>{title}</h1>
       {desc&&<p>{desc}</p>}
     </div>
-    {watermark&&<img className="page-hero-watermark" src="/assets/rdgv-footer-logo-white.png" alt="" aria-hidden="true"/>}
+    {watermark&&<img className="page-hero-watermark" src="/assets/rdgv-footer-logo-white.png" alt="RD Global Ventures logo watermark"/>}
   </section>;
 }
