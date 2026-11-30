@@ -49,7 +49,26 @@ await (await import('node:fs/promises')).writeFile('google-index-status.csv', cs
 const indexed = rows.filter(row => row.verdict === 'PASS').length;
 const notIndexed = rows.length - indexed;
 console.log('Google index inspection completed: ' + rows.length + ' URLs; indexed/eligible verdict: ' + indexed + '; not indexed or other verdict: ' + notIndexed + '.');
-for (const row of rows.filter(row => row.verdict !== 'PASS')) {
+const exceptions = rows.filter(row => row.verdict !== 'PASS');
+for (const row of exceptions) {
   console.log('NOT INDEXED: ' + row.url + ' | ' + row.coverageState + ' | last crawl: ' + (row.lastCrawlTime || 'not available'));
+}
+const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+if (summaryPath) {
+  const escapeMarkdown = value => String(value ?? '').replaceAll('|', '\\|').replaceAll('\\n', ' ');
+  const summary = [
+    '## Google Search Console index coverage',
+    '',
+    '| Metric | Result |',
+    '|---|---:|',
+    '| Sitemap URLs inspected | ' + rows.length + ' |',
+    '| URLs with PASS verdict | ' + indexed + ' |',
+    '| URLs needing review | ' + notIndexed + ' |',
+    '',
+    exceptions.length ? '### URLs needing review\n\n| URL | Coverage state | Last crawl |\n|---|---|---|\n' + exceptions.map(row => '| ' + escapeMarkdown(row.url) + ' | ' + escapeMarkdown(row.coverageState) + ' | ' + escapeMarkdown(row.lastCrawlTime || 'Not available') + ' |').join('\n') : 'All inspected URLs currently have a PASS verdict.',
+    '',
+    'Detailed CSV report: download the **google-index-status-report** workflow artifact.'
+  ].join('\n');
+  await (await import('node:fs/promises')).appendFile(summaryPath, summary + '\n');
 }
 console.log('Detailed CSV report saved as google-index-status.csv');
