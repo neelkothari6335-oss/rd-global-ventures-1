@@ -14,7 +14,7 @@ function decodeXml(value) {
 }
 function getMeta(html, name, attribute = 'name') {
   const tag = [...html.matchAll(/<meta\b[^>]*>/gi)].map(match => match[0]).find(tag => {
-    const attr = new RegExp('\\b' + attribute + '=["\\']' + name + '["\\']', 'i');
+    const attr = new RegExp("\\b" + attribute + "=[\"']" + name + "[\"']", 'i');
     return attr.test(tag);
   });
   return tag ? /\bcontent=["']([^"']*)["']/i.exec(tag)?.[1] ?? '' : '';
