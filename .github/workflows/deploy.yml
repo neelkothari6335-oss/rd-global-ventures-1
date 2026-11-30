@@ -56,3 +56,35 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  submit-sitemap:
+    name: Submit sitemap to Google Search Console
+    runs-on: ubuntu-latest
+    needs: deploy
+    env:
+      GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+    steps:
+      - name: Explain missing Google credentials
+        if: ${{ env.GSC_SERVICE_ACCOUNT_JSON == '' }}
+        run: echo "Google sitemap submission skipped. Add the GSC_SERVICE_ACCOUNT_JSON repository Actions secret to enable automatic submission."
+
+      - name: Authenticate to Google
+        id: google-auth
+        if: ${{ env.GSC_SERVICE_ACCOUNT_JSON != '' }}
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ env.GSC_SERVICE_ACCOUNT_JSON }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters
+
+      - name: Submit the updated sitemap
+        if: ${{ env.GSC_SERVICE_ACCOUNT_JSON != '' }}
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.google-auth.outputs.access_token }}
+        run: |
+          curl --fail-with-body --silent --show-error --path-as-is \
+            --request PUT \
+            --header "Authorization: Bearer ${GOOGLE_ACCESS_TOKEN}" \
+            --header "Content-Length: 0" \
+            "https://www.googleapis.com/webmasters/v3/sites/https%3A%2F%2Fwww.rdglobalventures.com%2F/sitemaps/https%3A%2F%2Fwww.rdglobalventures.com%2Fsitemap.xml"
+          echo "Google Search Console accepted the sitemap submission request."
