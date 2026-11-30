@@ -144,7 +144,7 @@ export function Layout({children}){
       canonical.rel='canonical';
       document.head.appendChild(canonical);
     }
-    canonical.href='https://rdglobalventures.com'+(loc.pathname==='/'?'/':loc.pathname);
+    canonical.href='https://www.rdglobalventures.com'+(loc.pathname==='/'?'/':loc.pathname);
   },[loc.pathname]);
 
   return <>
