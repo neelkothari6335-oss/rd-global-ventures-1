@@ -21,8 +21,8 @@ const links=[
   ['Contact','/contact']
 ];
 
-const exploreLinks=links.slice(1,7);
-const resourceLinks=[['Insights','/blog'],['FAQs','/faqs']];
+const exploreLinks=[['About RD Global','/about'],['Service overview','/services'],['Industries served','/industries'],['Our vision','/vision'],['Join our team','/careers'],['Dholera SIR guide','/dholera-sir']];
+const resourceLinks=[['Business insights','/blog'],['Common questions','/faqs']];
 
 export function Header(){
   const[open,setOpen]=useState(false);
@@ -93,7 +93,7 @@ export function Footer(){
         <h4>Connect</h4>
         <a href="mailto:contact@rdglobalventures.com">contact@rdglobalventures.com</a>
         <a href="tel:+919998817831">+91 99988 17831</a>
-        <Link to="/contact">Start a conversation <MoveUpRight size={14}/></Link>
+        <Link to="/contact">Contact our team <MoveUpRight size={14}/></Link>
       </div>
     </div>
     <div className="footer-bottom">
