@@ -12,5 +12,7 @@ for (const [folder,route] of [['src/content/blog','/blog/'],['src/content/dholer
     routes.push(route+file.replace(/\.md$/,''));
   }
 }
+const dholeraIndex=JSON.parse(await readFile('src/content/dholera-times/articles.json','utf8'));
+for (const item of dholeraIndex) if (item.draft!==true) routes.push('/dholera-times/'+item.slug);
 const urls=routes.map(path=>`  <url><loc>${base}${path==='/'?'/':path}</loc></url>`).join('\n');
 await writeFile('public/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
