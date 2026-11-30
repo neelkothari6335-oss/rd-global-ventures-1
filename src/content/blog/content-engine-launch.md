@@ -4,7 +4,8 @@ date: "2026-11-30"
 excerpt: "A sustainable publishing system can turn business expertise into useful resources for customers, search engines and social channels."
 category: "Business Growth"
 author: "RD Global Ventures"
-cover: "https://images.unsplash.com/photo-1455390582262-044cdead?auto=format&fit=crop&w=1200&q=80"
+cover: "/assets/ai-business-automation-hero.webp"
+cover_alt: "Digital content planning and AI-powered business automation workspace"
 tags: [Content Strategy, SEO, Social Media]
 featured: false
 ---
