@@ -1,12 +1,23 @@
+
 import { createServer } from 'vite';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
-const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
+import { parse } from 'node:url';
+
+const vite = await createServer({
+  server: { middlewareMode: true },
+  appType: 'custom'
+});
+
+const SITE_URL = 'https://www.rdglobalventures.com';
+const SITE_NAME = 'RD Global Ventures';
+const DEFAULT_IMAGE = `${SITE_URL}/assets/rdgv-logo-horizontal.png`;
+
 try {
   const { render } = await vite.ssrLoadModule('/src/ssr.jsx');
   const { blogs, news } = await vite.ssrLoadModule('/src/pages/Pages.jsx');
   const template = await readFile('dist/index.html', 'utf8');
+
   const pages = [
     ['/', 'RD Global Ventures | Strategy, Innovation & Growth', 'Business transformation, digital growth, technology and advisory capabilities.'],
     ['/about', 'About RD Global Ventures | Business Transformation', 'Learn about RD Global Ventures and its integrated business, digital and advisory approach.'],
@@ -24,45 +35,151 @@ try {
     ['/disclaimer', 'Disclaimer | RD Global Ventures', 'Important information and disclaimers from RD Global Ventures.'],
     ['/cookie-policy', 'Cookie Policy | RD Global Ventures', 'Cookie information for RD Global Ventures website visitors.']
   ];
-  for (const b of blogs) pages.push([`/blog/${b.slug}`, `${b.title} | RD Global Ventures`, b.excerpt || b.title, b]);
-  for (const n of news) pages.push([`/dholera-times/${n.slug}`, `${n.title} | Dholera Times`, n.excerpt || n.title, n]);
+
+  for (const b of blogs) {
+    pages.push([
+      `/blog/${b.slug}`,
+      `${b.title} | RD Global Ventures`,
+      b.excerpt || b.title,
+      b
+    ]);
+  }
+
+  for (const n of news) {
+    pages.push([
+      `/dholera-times/${n.slug}`,
+      `${n.title} | Dholera Times`,
+      n.excerpt || n.title,
+      n
+    ]);
+  }
+
   const faq = [
-    ['What does RD Global Ventures do?','RD Global Ventures offers integrated capabilities across digital marketing, SEO, AEO and GEO, AI and digital transformation, software development, business advisory, corporate management consultancy and real estate advisory.'],
-    ['Which industries does RD Global Ventures serve?','The website highlights IT and software, real estate and infrastructure, healthcare and wellness, luxury retail, hospitality and tourism, gems and jewellery, retail and FMCG, legal and advocacy, and startups and emerging businesses.'],
-    ['Does RD Global Ventures provide SEO, AEO and GEO services?','Yes. The service scope includes technical SEO, local SEO, content optimisation, Answer Engine Optimisation and Generative Engine Optimisation to support discovery across search and AI-powered experiences.'],
-    ['What is Dholera SIR?','Dholera Special Investment Region is a planned greenfield industrial city and Special Investment Region in Gujarat, associated with long-term industrial, infrastructure and urban development initiatives.'],
-    ['Does RD Global Ventures assist with Dholera land enquiries?','The Dholera SIR page describes land buying and selling assistance, residential and commercial property consultancy, industrial land advisory, documentation coordination and investment assessment. Specific availability and suitability must be independently verified.'],
-    ['Can I rely on projected property returns in Dholera?','No return or appreciation is guaranteed. Verify title, ownership, zoning, permitted use, approvals, access, utilities, transaction costs and current development status with independent qualified professionals.'],
-    ['What is Dholera Times?','Dholera Times is the planned news and information section for publishing Dholera SIR updates with supporting images, videos, documents and source links.'],
-    ['How can I publish a blog or Dholera update?','Authorised editors can sign in through the website CMS at /admin, create an entry, add images or supporting media, preview and publish. Publishing commits content to the connected GitHub repository and triggers a new website build.'],
-    ['Does RD Global Ventures provide legal or accounting services directly?','The website states that regulated legal, advocacy, accounting and other professional services are coordinated with appropriately qualified and authorised professionals where required.'],
-    ['How can I contact RD Global Ventures?','Use the contact page, email contact@rdglobalventures.com, call +91 99988 17831 or start a WhatsApp conversation through the website.']
+    ['What does RD Global Ventures do?', 'RD Global Ventures offers integrated capabilities across digital marketing, SEO, AEO and GEO, AI and digital transformation, software development, business advisory, corporate management consultancy and real estate advisory.'],
+    ['Which industries does RD Global Ventures serve?', 'The website highlights IT and software, real estate and infrastructure, healthcare and wellness, luxury retail, hospitality and tourism, gems and jewellery, retail and FMCG, legal and advocacy, and startups and emerging businesses.'],
+    ['Does RD Global Ventures provide SEO, AEO and GEO services?', 'Yes. The service scope includes technical SEO, local SEO, content optimisation, Answer Engine Optimisation and Generative Engine Optimisation to support discovery across search and AI-powered experiences.'],
+    ['What is Dholera SIR?', 'Dholera Special Investment Region is a planned greenfield industrial city and Special Investment Region in Gujarat, associated with long-term industrial, infrastructure and urban development initiatives.'],
+    ['Does RD Global Ventures assist with Dholera land enquiries?', 'The Dholera SIR page describes land buying and selling assistance, residential and commercial property consultancy, industrial land advisory, documentation coordination and investment assessment. Specific availability and suitability must be independently verified.'],
+    ['Can I rely on projected property returns in Dholera?', 'No return or appreciation is guaranteed. Verify title, ownership, zoning, permitted use, approvals, access, utilities, transaction costs and current development status with independent qualified professionals.'],
+    ['What is Dholera Times?', 'Dholera Times is the planned news and information section for publishing Dholera SIR updates with supporting images, videos, documents and source links.'],
+    ['How can I publish a blog or Dholera update?', 'Authorised editors can sign in through the website CMS at /admin, create an entry, add images or supporting media, preview and publish. Publishing commits content to the connected GitHub repository and triggers a new website build.'],
+    ['Does RD Global Ventures provide legal or accounting services directly?', 'The website states that regulated legal, advocacy, accounting and other professional services are coordinated with appropriately qualified and authorised professionals where required.'],
+    ['How can I contact RD Global Ventures?', 'Use the contact page, email contact@rdglobalventures.com, call +91 99988 17831 or start a WhatsApp conversation through the website.']
   ];
+
   for (const [url, title, description, article] of pages) {
     const html = render(url);
-    const canonical = `https://rdglobalventures.com${url === '/' ? '/' : url}`;
+
+    const canonical = `${SITE_URL}${url === '/' ? '/' : url}`;
     const pageTitle = article?.seo_title || title;
     const pageDescription = article?.meta_description || description;
-    const ogImage = article?.cover?.startsWith('http') ? article.cover : article?.cover ? `https://rdglobalventures.com${article.cover.startsWith('/') ? article.cover : '/' + article.cover}` : 'https://rdglobalventures.com/assets/rdgv-logo-horizontal.png';
+
+    const ogImage = article?.cover?.startsWith('http')
+      ? article.cover
+      : article?.cover
+        ? `${SITE_URL}${article.cover.startsWith('/') ? article.cover : '/' + article.cover}`
+        : DEFAULT_IMAGE;
+
     let schema = '';
-    if (url === '/faqs') schema = `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))})}</script>`;
-    if (article) schema = `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':url.startsWith('/dholera-times/')?'NewsArticle':'BlogPosting',headline:article.title,description:article.excerpt,datePublished:article.date,author:{'@type':'Organization',name:article.author||'RD Global Ventures'},publisher:{'@type':'Organization',name:'RD Global Ventures'},image:[ogImage],mainEntityOfPage:canonical,dateModified:article.date,articleSection:article.category,citation:article.source_url||undefined})}</script>`;
-    let output = template.replace('<div id="root"></div>', `<div id="root">${html}</div>`)
+
+    if (url === '/faqs') {
+      schema = `<script type="application/ld+json">${JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faq.map(([q, a]) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: a
+          }
+        }))
+      })}</script>`;
+    }
+
+    if (article) {
+      schema = `<script type="application/ld+json">${JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': url.startsWith('/dholera-times/') ? 'NewsArticle' : 'BlogPosting',
+        headline: article.title,
+        description: article.excerpt,
+        datePublished: article.date,
+        author: {
+          '@type': 'Organization',
+          name: article.author || SITE_NAME
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: SITE_NAME
+        },
+        image: [ogImage],
+        mainEntityOfPage: canonical,
+        dateModified: article.date,
+        articleSection: article.category,
+        citation: article.source_url || undefined
+      })}</script>`;
+    }
+
+    let output = template
+      .replace('<div id="root"></div>', `<div id="root">${html}</div>`)
       .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(pageTitle)}</title>`)
-      .replace(/<meta name="description" content="[^"]*"\/>/, `<meta name="description" content="${escapeHtml(pageDescription)}"/>`)
-      .replace(/<meta property="og:title" content="[^"]*"\/>/, `<meta property="og:title" content="${escapeHtml(pageTitle)}"/>`)
-      .replace(/<meta property="og:description" content="[^"]*"\/>/, `<meta property="og:description" content="${escapeHtml(pageDescription)}"/>`)
-      .replace(/<meta property="og:url" content="[^"]*"\/>/, `<meta property="og:url" content="${canonical}"/>`)
-      .replace(/<meta property="og:image" content="[^"]*"\/>/, `<meta property="og:image" content="${escapeHtml(ogImage)}"/>`)
-      .replace(/<meta name="twitter:title" content="[^"]*"\/>/, `<meta name="twitter:title" content="${escapeHtml(pageTitle)}"/>`)
-      .replace(/<meta name="twitter:description" content="[^"]*"\/>/, `<meta name="twitter:description" content="${escapeHtml(pageDescription)}"/>`)
-      .replace(/<meta name="twitter:image" content="[^"]*"\/>/, `<meta name="twitter:image" content="${escapeHtml(ogImage)}"/>`)
-      .replace(/<link rel="canonical" href="[^"]*"\/>/, `<link rel="canonical" href="${canonical}"/>`);
+      .replace(
+        /<meta name="description" content="[^"]*"\/>/,
+        `<meta name="description" content="${escapeHtml(pageDescription)}"/>`
+      )
+      .replace(
+        /<meta property="og:title" content="[^"]*"\/>/,
+        `<meta property="og:title" content="${escapeHtml(pageTitle)}"/>`
+      )
+      .replace(
+        /<meta property="og:description" content="[^"]*"\/>/,
+        `<meta property="og:description" content="${escapeHtml(pageDescription)}"/>`
+      )
+      .replace(
+        /<meta property="og:url" content="[^"]*"\/>/,
+        `<meta property="og:url" content="${canonical}"/>`
+      )
+      .replace(
+        /<meta property="og:image" content="[^"]*"\/>/,
+        `<meta property="og:image" content="${escapeHtml(ogImage)}"/>`
+      )
+      .replace(
+        /<meta name="twitter:title" content="[^"]*"\/>/,
+        `<meta name="twitter:title" content="${escapeHtml(pageTitle)}"/>`
+      )
+      .replace(
+        /<meta name="twitter:description" content="[^"]*"\/>/,
+        `<meta name="twitter:description" content="${escapeHtml(pageDescription)}"/>`
+      )
+      .replace(
+        /<meta name="twitter:image" content="[^"]*"\/>/,
+        `<meta name="twitter:image" content="${escapeHtml(ogImage)}"/>`
+      )
+      .replace(
+        /<link rel="canonical" href="[^"]*"\/>/,
+        `<link rel="canonical" href="${canonical}"/>`
+      );
+
     output = output.replace('</head>', `${schema}</head>`);
-    const target = url === '/' ? 'dist/index.html' : path.join('dist', url.slice(1), 'index.html');
+
+    const target = url === '/'
+      ? 'dist/index.html'
+      : path.join('dist', url.slice(1), 'index.html');
+
     await mkdir(path.dirname(target), { recursive: true });
     await writeFile(target, output);
   }
-  console.log(`Pre-rendered ${pages.length} routes.`);
-} finally { await vite.close(); }
-function escapeHtml(s='') { return String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+  console.log(`Pre-rendered ${pages.length} routes using ${SITE_URL}.`);
+
+} finally {
+  await vite.close();
+}
+
+function escapeHtml(s = '') {
+  return String(s)
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+}
