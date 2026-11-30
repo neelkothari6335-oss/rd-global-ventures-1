@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "30 3 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/seo-health-check.yml'
+      - 'scripts/google-index-status.mjs'
 
 permissions:
   contents: read
