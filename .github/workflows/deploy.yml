@@ -1,4 +1,4 @@
-
+# Deploy the site first, then submit the sitemap to Search Console on every main-branch push.
 name: Deploy RD Global Ventures to GitHub Pages
 
 on:
