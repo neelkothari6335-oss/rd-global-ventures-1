@@ -1,6 +1,6 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { parse } from 'yaml';
-const base='https://rdglobalventures.com';
+const base='https://www.rdglobalventures.com';
 const routes=['/','/about','/services','/industries','/vision','/careers','/dholera-sir','/dholera-times','/blog','/faqs','/contact','/privacy','/terms','/disclaimer','/cookie-policy'];
 for (const [folder,route] of [['src/content/blog','/blog/'],['src/content/dholera-times','/dholera-times/']]) {
   for (const file of await readdir(folder)) {
