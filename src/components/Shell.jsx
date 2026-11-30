@@ -156,7 +156,7 @@ export function Layout({children}){
     </AnimatePresence>
     <Footer/>
     <a className="whatsapp-float" href="https://wa.me/919998817831" target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">
-      <img src={assetPath("assets/whatsapp-icon.svg")} alt=""/>
+      <img src={assetPath("assets/whatsapp-icon.svg")} alt="WhatsApp chat"/>
     </a>
   </>;
 }
