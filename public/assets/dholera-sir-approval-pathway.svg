@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+<title id="t">Dholera SIR approval pathway concept illustration</title>
+<desc id="d">Original conceptual artwork showing an industrial site plan connected to document, planning and operating approval checkpoints. Not an official process map.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0a1828"/><stop offset=".55" stop-color="#183c4b"/><stop offset="1" stop-color="#1a6867"/></linearGradient>
+ <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#214a5a"/><stop offset="1" stop-color="#102c3e"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0cb8b"/><stop offset="1" stop-color="#bd8549"/></linearGradient>
+ <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#e3f1e9" stroke-opacity=".08"/></pattern>
+ <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="20"/></filter>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/><rect width="1200" height="675" fill="url(#grid)"/>
+<circle cx="960" cy="120" r="200" fill="#68c9b8" opacity=".14" filter="url(#blur)"/>
+<path d="M0 540 260 455 465 485 690 405 920 445 1200 350V675H0Z" fill="#0a2738"/>
+<path d="M60 570 280 500 450 530 660 455 900 500 1140 420" fill="none" stroke="#3d9d99" stroke-opacity=".45" stroke-width="3"/>
+<g transform="translate(80 190)">
+ <path d="M0 95 260 0 495 70 235 168Z" fill="#153c4d" stroke="#6dc2b8" stroke-width="2"/>
+ <path d="M25 94 258 12 470 73 236 153Z" fill="#205c67"/>
+ <path d="M55 89 160 52 225 72 120 110Z" fill="#d2b77c"/>
+ <path d="M120 110 225 72 225 146 120 184Z" fill="#0c2b3e"/>
+ <path d="M160 52 225 72 225 146 160 126Z" fill="#2e7880"/>
+ <path d="M250 45 355 8 420 28 315 65Z" fill="#c89b60"/>
+ <path d="M315 65 420 28 420 103 315 141Z" fill="#0d2e40"/>
+ <path d="M355 8 420 28 420 103 355 83Z" fill="#2f7780"/>
+ <path d="M30 125 130 90 130 135 30 170Z" fill="#113248"/>
+ <path d="M30 125 130 90 130 110 30 145Z" fill="#72c5bb"/>
+ <path d="M35 180 490 18" stroke="#d9bb80" stroke-width="2" stroke-dasharray="10 13" opacity=".8"/>
+</g>
+<g fill="none" stroke="#e8c88c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M590 260C670 200 700 195 760 195"/><path d="M590 260C680 320 710 345 760 345"/><path d="M590 260C680 440 700 500 760 500"/>
+</g>
+<g transform="translate(755 125)">
+ <rect width="350" height="112" rx="18" fill="url(#panel)" stroke="#9dd8cf" stroke-opacity=".5"/>
+ <circle cx="54" cy="56" r="30" fill="#d7b778"/><path d="M42 56 52 66 69 45" fill="none" stroke="#17384a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="103" y="45" fill="#e6c58b" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">01 · SITE IDENTITY</text>
+ <text x="103" y="76" fill="#f4f4ec" font-family="Arial,sans-serif" font-size="22" font-weight="700">Land &amp; planning records</text>
+</g>
+<g transform="translate(755 290)">
+ <rect width="350" height="112" rx="18" fill="url(#panel)" stroke="#9dd8cf" stroke-opacity=".5"/>
+ <circle cx="54" cy="56" r="30" fill="#68c2b4"/><path d="M40 43h28v26H40zM46 37h16M46 51h16M46 59h11" fill="none" stroke="#123547" stroke-width="3" stroke-linecap="round"/>
+ <text x="103" y="45" fill="#e6c58b" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">02 · PRE-ESTABLISHMENT</text>
+ <text x="103" y="76" fill="#f4f4ec" font-family="Arial,sans-serif" font-size="22" font-weight="700">Project permissions</text>
+</g>
+<g transform="translate(755 455)">
+ <rect width="350" height="112" rx="18" fill="url(#panel)" stroke="#9dd8cf" stroke-opacity=".5"/>
+ <circle cx="54" cy="56" r="30" fill="#d7b778"/><path d="M39 66h30M44 66V49l10-9 10 9v17M50 56h8" fill="none" stroke="#17384a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="103" y="45" fill="#e6c58b" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">03 · PRE-OPERATION</text>
+ <text x="103" y="76" fill="#f4f4ec" font-family="Arial,sans-serif" font-size="22" font-weight="700">Commissioning &amp; consent</text>
+</g>
+<g transform="translate(75 72)">
+ <text x="0" y="0" fill="#e6c58b" font-family="Arial,sans-serif" font-size="14" letter-spacing="4">DHOLERA SIR</text>
+ <text x="0" y="43" fill="#f6f4ec" font-family="Arial,sans-serif" font-size="30" font-weight="700">THE APPROVAL PATHWAY</text>
+ <text x="0" y="68" fill="#b7dcd4" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">CONCEPTUAL GUIDE · NOT AN OFFICIAL PROCESS MAP</text>
+</g>
+<text x="1128" y="637" fill="#dbe7e4" fill-opacity=".7" font-family="Arial,sans-serif" font-size="11" text-anchor="end" letter-spacing="2">ILLUSTRATIVE · VERIFY THE COMPETENT AUTHORITY</text>
+</svg>

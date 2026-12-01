@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+<title id="t">Dholera SIR industrial policy concept illustration</title>
+<desc id="d">Original conceptual illustration of an industrial campus, solar canopies, manufacturing buildings and connected roads. Not a photograph of an existing Dholera facility.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#081827"/><stop offset=".58" stop-color="#12364a"/><stop offset="1" stop-color="#17666b"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0c47b"/><stop offset="1" stop-color="#bd8142"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a6e0d8" stop-opacity=".9"/><stop offset="1" stop-color="#397c8c" stop-opacity=".8"/></linearGradient>
+ <linearGradient id="road" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#243d4d"/><stop offset="1" stop-color="#102638"/></linearGradient>
+ <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#d3e8e6" stroke-opacity=".09" stroke-width="1"/></pattern>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<rect width="1200" height="675" fill="url(#grid)"/>
+<circle cx="950" cy="112" r="210" fill="#4fc0b4" opacity=".12" filter="url(#shadow)"/>
+<path d="M0 525C170 475 280 505 420 454S700 394 850 440s225 20 350-40v275H0Z" fill="#0b2938"/>
+<path d="M0 592C210 520 350 558 500 507s300-44 450 0 180 15 250-10" fill="none" stroke="#4db8b1" stroke-opacity=".35" stroke-width="3"/>
+<path d="M-40 475 300 360 710 420 1240 270" fill="none" stroke="url(#road)" stroke-width="84"/>
+<path d="M-40 475 300 360 710 420 1240 270" fill="none" stroke="#9fb5b7" stroke-opacity=".65" stroke-width="2" stroke-dasharray="20 22"/>
+<path d="M310 680 480 475 610 280 750 0" fill="none" stroke="#173b4d" stroke-width="66"/>
+<path d="M310 680 480 475 610 280 750 0" fill="none" stroke="#d2b77c" stroke-opacity=".75" stroke-width="2" stroke-dasharray="16 18"/>
+<g opacity=".95">
+ <path d="M70 420 245 355 352 385 180 452Z" fill="#1e5965" stroke="#6cc6bd" stroke-opacity=".55"/>
+ <path d="M92 404 242 349 306 365 158 422Z" fill="#4a8790"/>
+ <path d="M92 404 242 349 306 365 158 422Z" fill="none" stroke="#a7d9d2" stroke-opacity=".4"/>
+ <path d="M185 452 352 385 352 470 185 535Z" fill="#0f2b3c"/>
+ <path d="M245 355 352 385 352 470 245 440Z" fill="#2b6c79"/>
+ <path d="M390 330 565 274 682 300 507 363Z" fill="#1e5665" stroke="#79c8c1" stroke-opacity=".65"/>
+ <path d="M415 325 562 278 640 296 492 345Z" fill="url(#glass)"/>
+ <path d="M507 363 682 300 682 400 507 462Z" fill="#0c2a3c"/>
+ <path d="M565 274 682 300 682 400 565 374Z" fill="#2e6e7b"/>
+ <path d="M770 375 915 325 1030 350 885 403Z" fill="#1b5863" stroke="#79c8c1" stroke-opacity=".6"/>
+ <path d="M790 370 914 329 995 347 871 389Z" fill="url(#glass)"/>
+ <path d="M885 403 1030 350 1030 445 885 500Z" fill="#0b2939"/>
+ <path d="M915 325 1030 350 1030 445 915 420Z" fill="#286b78"/>
+ <path d="M850 250 1005 195 1115 222 960 280Z" fill="#1e5b68" stroke="#7bc9c0" stroke-opacity=".5"/>
+ <path d="M874 246 1004 201 1081 219 951 265Z" fill="url(#glass)"/>
+ <path d="M960 280 1115 222 1115 305 960 365Z" fill="#0b2b3b"/>
+ <path d="M1005 195 1115 222 1115 305 1005 278Z" fill="#286f7b"/>
+</g>
+<g fill="#d9b978" opacity=".88">
+ <path d="M110 340 230 300 278 313 158 356Z"/><path d="M520 246 625 211 670 222 565 258Z"/><path d="M755 300 850 267 890 277 795 312Z"/>
+</g>
+<g fill="#4f9e89" opacity=".9">
+ <circle cx="110" cy="470" r="12"/><circle cx="145" cy="457" r="9"/><circle cx="385" cy="490" r="11"/><circle cx="430" cy="476" r="8"/><circle cx="700" cy="500" r="11"/><circle cx="740" cy="487" r="8"/><circle cx="1070" cy="470" r="12"/><circle cx="1110" cy="454" r="9"/>
+</g>
+<g transform="translate(735 465)">
+ <path d="M0 0 135-45 185-28 50 20Z" fill="#244d5b" stroke="#70c5b9" stroke-width="2"/>
+ <path d="M8-7 136-49 172-36 44 8Z" fill="#d9b978"/>
+ <path d="M28-14 58-24 85-15 55-5Z" fill="#25576a"/><path d="M67-27 97-37 124-28 94-18Z" fill="#25576a"/><path d="M106-40 133-49 160-40 133-31Z" fill="#25576a"/>
+</g>
+<g transform="translate(72 72)">
+ <rect width="310" height="112" rx="18" fill="#071521" fill-opacity=".72" stroke="#9dcac4" stroke-opacity=".28"/>
+ <text x="24" y="42" fill="#e6c58b" font-family="Arial,sans-serif" font-size="14" letter-spacing="4">DHOLERA SIR</text>
+ <text x="24" y="77" fill="#f6f4ec" font-family="Arial,sans-serif" font-size="27" font-weight="700">INDUSTRIAL POLICY</text>
+ <text x="24" y="99" fill="#a9d8d2" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">VIKSIT GUJARAT 2026 · CONCEPT ART</text>
+</g>
+<text x="1128" y="637" fill="#dbe7e4" fill-opacity=".7" font-family="Arial,sans-serif" font-size="11" text-anchor="end" letter-spacing="2">ILLUSTRATIVE · NOT A SITE PHOTOGRAPH</text>
+</svg>
