@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_reviewed": "2026-12-02",
+  "last_reviewed": "2026-12-01",
   "purpose": "Durable editorial duplicate-avoidance ledger for RD Global Ventures blog publishing. Existing slugs below were reviewed before this run; use them to screen future title, intent, outline and image overlap, not only exact slug collisions.",
   "existing_reviewed_slugs": [
     "12-month-operating-plan",
@@ -16,7 +16,6 @@
     "brand-positioning-in-crowded-markets",
     "building-topical-depth",
     "business-continuity-planning",
-    "business-email-authentication-spf-dkim-dmarc",
     "business-software-integration",
     "campaign-landing-page-design",
     "campaign-measurement-framework",
@@ -31,7 +30,6 @@
     "crm-for-property-sales-teams",
     "crm-scope-before-development",
     "crm-user-adoption",
-    "custom-software-handover-checklist",
     "customer-question-content-calendars",
     "customer-support-triage",
     "diagnostic-service-enquiry-experience",
@@ -68,7 +66,6 @@
     "mobile-first-website-experience",
     "multi-property-reporting",
     "new-market-expansion-planning",
-    "nutraceutical-product-information-governance",
     "omnichannel-retail-inventory-data",
     "organic-performance-measurement",
     "patient-enquiry-and-appointment-journeys",
@@ -88,7 +85,6 @@
     "restaurant-customer-relationship-management",
     "retail-campaign-measurement",
     "retail-crm-and-loyalty-integration",
-    "retail-returns-exchange-workflow-design",
     "role-based-access-controls",
     "secure-digital-intake-forms",
     "secure-enquiry-forms",
@@ -111,53 +107,6 @@
     "wellness-follow-up-communication"
   ],
   "published_this_run": [
-    {
-      "date": "2026-12-02",
-      "title": "SPF, DKIM and DMARC for Business Email: A Practical Setup Checklist",
-      "slug": "business-email-authentication-spf-dkim-dmarc",
-      "primary_intent": "How should a business configure SPF, DKIM and DMARC for its email domain?",
-      "audience_stage": "Consideration and implementation",
-      "cluster": "Business domain trust and email security",
-      "audience": "Business owners, IT administrators, marketing operations teams and web/CRM owners responsible for messages sent from a company domain",
-      "image_source": "https://unsplash.com/photos/woman-working-on-a-laptop-in-a-modern-office-WrlIRaC9t-A",
-      "image_credit": "Vitaly Gariev",
-      "image_license": "Unsplash License",
-      "image_license_url": "https://unsplash.com/license",
-      "sources": [
-        "https://support.google.com/mail/answer/81126",
-        "https://www.rfc-editor.org/rfc/rfc7208",
-        "https://www.rfc-editor.org/rfc/rfc6376",
-        "https://www.rfc-editor.org/rfc/rfc9989",
-        "https://www.rfc-editor.org/rfc/rfc9990",
-        "https://www.rfc-editor.org/rfc/rfc9991",
-        "https://www.ftc.gov/business-guidance/small-businesses/cybersecurity"
-      ],
-      "internal_links": [
-        "/services",
-        "/contact",
-        "/blog/secure-enquiry-forms"
-      ],
-      "validation_notes": {
-        "unique_slug": true,
-        "topic_and_intent_screened_against_105_existing_posts": true,
-        "cover_uses_distinct_unsplash_photo": true,
-        "actual_logo_watermark_uses_existing_page_component": true,
-        "source_and_license_metadata_present": true
-      }
-    }
-  ],
-  "watermark_implementation": {
-    "verified": true,
-    "asset": "public/assets/rdgv-footer-logo-white.png",
-    "placement": "src/pages/Pages.jsx ArticleCard overlay and blog Detail PageHero watermark",
-    "note": "The existing website overlays the actual repository logo asset on every blog card image and on individual blog detail hero images; the new articles use the same implementation."
-  },
-  "next_run_guidance": [
-    "Do not repeat the business email SPF, DKIM and DMARC setup intent, outline or Unsplash cover selected on 2026-12-02.",
-    "Screen future ideas against every slug and intent in existing_reviewed_slugs and published_history, not just exact titles.",
-    "Prefer a small number of source-backed buyer-helping articles over a quota; publish only after content, image, links and build validation."
-  ],
-  "published_history": [
     {
       "date": "2026-12-01",
       "title": "Custom Software Handover Checklist: What Your Business Should Receive Before Go-Live",
@@ -223,40 +172,17 @@
         "/blog/responsible-wellness-marketing-claims",
         "/blog/structured-content-models"
       ]
-    },
-    {
-      "date": "2026-12-02",
-      "title": "SPF, DKIM and DMARC for Business Email: A Practical Setup Checklist",
-      "slug": "business-email-authentication-spf-dkim-dmarc",
-      "primary_intent": "How should a business configure SPF, DKIM and DMARC for its email domain?",
-      "audience_stage": "Consideration and implementation",
-      "cluster": "Business domain trust and email security",
-      "audience": "Business owners, IT administrators, marketing operations teams and web/CRM owners responsible for messages sent from a company domain",
-      "image_source": "https://unsplash.com/photos/woman-working-on-a-laptop-in-a-modern-office-WrlIRaC9t-A",
-      "image_credit": "Vitaly Gariev",
-      "image_license": "Unsplash License",
-      "image_license_url": "https://unsplash.com/license",
-      "sources": [
-        "https://support.google.com/mail/answer/81126",
-        "https://www.rfc-editor.org/rfc/rfc7208",
-        "https://www.rfc-editor.org/rfc/rfc6376",
-        "https://www.rfc-editor.org/rfc/rfc9989",
-        "https://www.rfc-editor.org/rfc/rfc9990",
-        "https://www.rfc-editor.org/rfc/rfc9991",
-        "https://www.ftc.gov/business-guidance/small-businesses/cybersecurity"
-      ],
-      "internal_links": [
-        "/services",
-        "/contact",
-        "/blog/secure-enquiry-forms"
-      ],
-      "validation_notes": {
-        "unique_slug": true,
-        "topic_and_intent_screened_against_105_existing_posts": true,
-        "cover_uses_distinct_unsplash_photo": true,
-        "actual_logo_watermark_uses_existing_page_component": true,
-        "source_and_license_metadata_present": true
-      }
     }
+  ],
+  "watermark_implementation": {
+    "verified": true,
+    "asset": "public/assets/rdgv-footer-logo-white.png",
+    "placement": "src/pages/Pages.jsx ArticleCard overlay and blog Detail PageHero watermark",
+    "note": "The existing website overlays the actual repository logo asset on every blog card image and on individual blog detail hero images; the new articles use the same implementation."
+  },
+  "next_run_guidance": [
+    "Do not repeat the three intents above or their outlines/images.",
+    "Avoid thin variations of the 102 existing reviewed slugs; compare search intent and section structure before drafting.",
+    "Prefer a small number of substantial buyer-helping articles over a quota. Publish only after source, link, image and build validation."
   ]
 }
