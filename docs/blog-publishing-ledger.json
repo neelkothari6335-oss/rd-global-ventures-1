@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_reviewed": "2026-12-02",
+  "last_reviewed": "2026-12-03",
   "purpose": "Durable editorial duplicate-avoidance ledger for RD Global Ventures blog publishing. Existing slugs below were reviewed before this run; use them to screen future title, intent, outline and image overlap, not only exact slug collisions.",
   "existing_reviewed_slugs": [
     "12-month-operating-plan",
@@ -56,6 +56,7 @@
     "internal-linking-strategy",
     "inventory-visibility-across-teams",
     "jewellery-ecommerce-product-details",
+    "jewellery-repair-management-intake-job-tracking",
     "land-document-review-preparation",
     "lead-generation-and-qualification",
     "leadership-kpi-framework",
@@ -112,37 +113,36 @@
   ],
   "published_this_run": [
     {
-      "date": "2026-12-02",
-      "title": "SPF, DKIM and DMARC for Business Email: A Practical Setup Checklist",
-      "slug": "business-email-authentication-spf-dkim-dmarc",
-      "primary_intent": "How should a business configure SPF, DKIM and DMARC for its email domain?",
+      "date": "2026-12-03",
+      "title": "Jewellery Repair Management: A Practical Intake and Job-Tracking Workflow",
+      "slug": "jewellery-repair-management-intake-job-tracking",
+      "primary_intent": "How can a jewellery retailer organise repair intake, workshop tracking and customer collection?",
       "audience_stage": "Consideration and implementation",
-      "cluster": "Business domain trust and email security",
-      "audience": "Business owners, IT administrators, marketing operations teams and web/CRM owners responsible for messages sent from a company domain",
-      "image_source": "https://unsplash.com/photos/woman-working-on-a-laptop-in-a-modern-office-WrlIRaC9t-A",
-      "image_credit": "Vitaly Gariev",
+      "cluster": "Jewellery retail service operations and repair-job traceability",
+      "audience": "Jewellery retail owners, store managers, workshop coordinators and operations/technology leads",
+      "image_source": "https://unsplash.com/photos/woman-working-at-a-jewelry-making-bench-Vtj9xxMo4Ys",
+      "image_direct_url": "https://images.unsplash.com/photo-1772442126046-29faff1ad234?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=85&w=1800",
+      "image_credit": "Johanna / Unsplash",
       "image_license": "Unsplash License",
       "image_license_url": "https://unsplash.com/license",
       "sources": [
-        "https://support.google.com/mail/answer/81126",
-        "https://www.rfc-editor.org/rfc/rfc7208",
-        "https://www.rfc-editor.org/rfc/rfc6376",
-        "https://www.rfc-editor.org/rfc/rfc9989",
-        "https://www.rfc-editor.org/rfc/rfc9990",
-        "https://www.rfc-editor.org/rfc/rfc9991",
-        "https://www.ftc.gov/business-guidance/small-businesses/cybersecurity"
+        "https://www.bis.gov.in/wp-content/uploads/2026/07/Guidelines-for-Jewellers.pdf",
+        "https://www.bis.gov.in/bis-apps/?lang=en",
+        "https://www.bis.gov.in/hallmarking-overview/consumer-protection/?lang=en"
       ],
       "internal_links": [
         "/services",
         "/contact",
-        "/blog/secure-enquiry-forms"
+        "/blog/retail-crm-and-loyalty-integration",
+        "/blog/jewellery-ecommerce-product-details"
       ],
       "validation_notes": {
         "unique_slug": true,
-        "topic_and_intent_screened_against_105_existing_posts": true,
-        "cover_uses_distinct_unsplash_photo": true,
+        "topic_and_intent_screened_against_106_existing_posts": true,
+        "distinct_unsplash_image_and_license_metadata_present": true,
         "actual_logo_watermark_uses_existing_page_component": true,
-        "source_and_license_metadata_present": true
+        "direct_answer_checklist_faqs_and_contextual_cta_present": true,
+        "structured_data_supported_by_existing_blog_prerenderer": "BlogPosting"
       }
     }
   ],
@@ -153,9 +153,9 @@
     "note": "The existing website overlays the actual repository logo asset on every blog card image and on individual blog detail hero images; the new articles use the same implementation."
   },
   "next_run_guidance": [
-    "Do not repeat the business email SPF, DKIM and DMARC setup intent, outline or Unsplash cover selected on 2026-12-02.",
-    "Screen future ideas against every slug and intent in existing_reviewed_slugs and published_history, not just exact titles.",
-    "Prefer a small number of source-backed buyer-helping articles over a quota; publish only after content, image, links and build validation."
+    "Do not repeat jewellery repair intake, repair job tracking, workshop custody handovers or the Unsplash workbench photograph selected on 2026-12-03.",
+    "Screen future topics against all reviewed slugs and published_history, including buyer intent and outline overlap.",
+    "Prefer distinct, evidence-backed buyer questions; do not fill the 50-article ceiling with generic rewrites."
   ],
   "published_history": [
     {
@@ -256,6 +256,39 @@
         "cover_uses_distinct_unsplash_photo": true,
         "actual_logo_watermark_uses_existing_page_component": true,
         "source_and_license_metadata_present": true
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Jewellery Repair Management: A Practical Intake and Job-Tracking Workflow",
+      "slug": "jewellery-repair-management-intake-job-tracking",
+      "primary_intent": "How can a jewellery retailer organise repair intake, workshop tracking and customer collection?",
+      "audience_stage": "Consideration and implementation",
+      "cluster": "Jewellery retail service operations and repair-job traceability",
+      "audience": "Jewellery retail owners, store managers, workshop coordinators and operations/technology leads",
+      "image_source": "https://unsplash.com/photos/woman-working-at-a-jewelry-making-bench-Vtj9xxMo4Ys",
+      "image_direct_url": "https://images.unsplash.com/photo-1772442126046-29faff1ad234?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=85&w=1800",
+      "image_credit": "Johanna / Unsplash",
+      "image_license": "Unsplash License",
+      "image_license_url": "https://unsplash.com/license",
+      "sources": [
+        "https://www.bis.gov.in/wp-content/uploads/2026/07/Guidelines-for-Jewellers.pdf",
+        "https://www.bis.gov.in/bis-apps/?lang=en",
+        "https://www.bis.gov.in/hallmarking-overview/consumer-protection/?lang=en"
+      ],
+      "internal_links": [
+        "/services",
+        "/contact",
+        "/blog/retail-crm-and-loyalty-integration",
+        "/blog/jewellery-ecommerce-product-details"
+      ],
+      "validation_notes": {
+        "unique_slug": true,
+        "topic_and_intent_screened_against_106_existing_posts": true,
+        "distinct_unsplash_image_and_license_metadata_present": true,
+        "actual_logo_watermark_uses_existing_page_component": true,
+        "direct_answer_checklist_faqs_and_contextual_cta_present": true,
+        "structured_data_supported_by_existing_blog_prerenderer": "BlogPosting"
       }
     }
   ]
