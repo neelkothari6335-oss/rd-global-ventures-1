@@ -75,7 +75,10 @@ export function Footer(){
         <p>Strategy, technology and advisory for businesses building what comes next.</p>
         <div className="socials">
           <a href="https://www.instagram.com/rdglobal_ventures/" target="_blank" rel="noreferrer"><Instagram/></a>
-          <a href="https://www.linkedin.com/company/rd-globalventures/" target="_blank" rel="noreferrer"><Linkedin/></a>
+          <a href="https://www.linkedin.com/company/rd-globalventures/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin/></a>
+          <a href="https://x.com/rdglobalventure" target="_blank" rel="noreferrer" aria-label="X">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68L14.54 10.05 24 22.5h-7.406l-5.8-7.584L4.16 22.5H.478l8.6-9.83L0 1.153h7.594l5.243 6.932zm-1.29 19.154h2.039L6.486 3.23H4.298z"/></svg>
+          </a>
           <a href="https://wa.me/919998817831" target="_blank" rel="noreferrer" aria-label="WhatsApp">
             <img className="social-whatsapp" src={assetPath("assets/whatsapp-icon.svg")} alt="WhatsApp chat"/>
           </a>
