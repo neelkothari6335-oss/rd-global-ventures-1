@@ -16,6 +16,7 @@ const DEFAULT_IMAGE = `${SITE_URL}/assets/rdgv-logo-horizontal.png`;
 try {
   const { render } = await vite.ssrLoadModule('/src/ssr.jsx');
   const { blogs, news } = await vite.ssrLoadModule('/src/pages/Pages.jsx');
+  const { services, industries } = await vite.ssrLoadModule('/src/data.js');
   const template = await readFile('dist/index.html', 'utf8');
 
   const pages = [
@@ -81,6 +82,58 @@ try {
         : DEFAULT_IMAGE;
 
     let schema = '';
+    const breadcrumbItems = [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' },
+      ...(url === '/' ? [] : url.split('/').filter(Boolean).map((part, index, parts) => ({
+        '@type': 'ListItem',
+        position: index + 2,
+        name: part.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '),
+        item: SITE_URL + '/' + parts.slice(0, index + 1).join('/')
+      })))
+    ];
+    const graph = [{
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbItems
+    }];
+    if (url === '/') {
+      graph.push({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        '@id': SITE_URL + '/#website',
+        name: SITE_NAME,
+        url: SITE_URL + '/',
+        publisher: { '@id': SITE_URL + '/#organization' },
+        inLanguage: 'en'
+      });
+    }
+    if (url === '/services') {
+      graph.push({
+        '@context': 'https://schema.org',
+        '@type': 'OfferCatalog',
+        name: 'RD Global Ventures Services',
+        itemListElement: services.map((service, index) => ({
+          '@type': 'OfferCatalog',
+          name: service.title,
+          description: service.desc,
+          position: index + 1
+        }))
+      });
+    }
+    if (url === '/industries') {
+      graph.push({
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'Industries served by RD Global Ventures',
+        itemListElement: industries.map((industry, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: { '@type': 'Thing', name: industry[0], description: industry[1] }
+        }))
+      });
+    }
+    schema = graph.map(item => `<script type="application/ld+json">${JSON.stringify(item).replaceAll('<', '\\u003c')}</script>`).join('');
+
 
     if (url === '/faqs') {
       schema = `<script type="application/ld+json">${JSON.stringify({
