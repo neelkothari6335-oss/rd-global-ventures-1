@@ -176,3 +176,10 @@ a:active,button:active{transform:scale(.985)}button,a{-webkit-tap-highlight-colo
 .article-image .article-watermark{position:absolute;top:14px;right:16px;width:112px;height:auto;max-height:48px;object-fit:contain;z-index:1;pointer-events:none}
 @media(max-width:800px){.home-expertise .intro-grid{align-items:start;gap:26px}.home-expertise .intro-grid h3{min-height:0}}
 @media(max-width:540px){.article-image{height:220px}}
+
+
+/* Service landing page FAQ hierarchy */
+.faq-question-static{font:600 17px var(--display);color:var(--ink);padding:22px 0 8px;border-top:1px solid var(--line)}
+.service-row-copy .eyebrow{display:block;color:#9b8158;font-size:10px;letter-spacing:.12em;margin-bottom:14px}
+.service-row{align-items:start}
+.service-row-copy h2{margin-top:0}
