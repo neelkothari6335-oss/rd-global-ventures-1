@@ -4,8 +4,8 @@ date: "2026-12-14"
 excerpt: "A practical, non-promotional checklist for evaluating Dholera SIR land and property enquiries, documents, permitted use, infrastructure claims and independent verification."
 category: "Dholera SIR & Real Estate"
 author: "RD Global Ventures"
-cover: "/assets/blog-covers/responsible-dholera-sir-content.svg"
-cover_alt: "RD Global Ventures editorial artwork for Dholera SIR property due diligence"
+cover: "https://rbfalcon.com/web/assets/images/aboutDholera/completedProjects/roadNetworkUtilityCorridor/3.webp"
+cover_alt: "Photograph of completed road infrastructure in Dholera Special Investment Region, Gujarat"
 tags: ["Dholera SIR", "Gujarat Real Estate", "Property Due Diligence", "Land Advisory"]
 featured: false
 ---
