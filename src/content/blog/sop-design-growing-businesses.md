@@ -4,8 +4,8 @@ date: "2026-12-14"
 excerpt: "A practical method for documenting business processes with clear ownership, controls, exceptions and review cycles."
 category: "Corporate Management Consultancy"
 author: "RD Global Ventures"
-cover: "/assets/blog-covers/editorial-default.svg"
-cover_alt: "Editorial illustration for standard operating procedures"
+cover: "/assets/blog-covers/sop-process-design.svg"
+cover_alt: "Editorial visual showing a documented operating process and workflow steps"
 tags: ["SOP","Business Operations","Management Consultancy","Process Improvement"]
 ---
 

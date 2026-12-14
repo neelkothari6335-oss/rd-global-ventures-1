@@ -5,7 +5,7 @@ excerpt: "A practical guide to consistent business details, useful local pages a
 category: "SEO, AEO & GEO"
 author: "RD Global Ventures"
 cover: "/assets/blog-covers/making-brand-information-ai-readable.svg"
-cover_alt: "Editorial illustration for accurate business information in search"
+cover_alt: "Editorial visual showing accurate business details and local search discovery"
 tags: ["Local SEO","AEO","GEO","Business Information","Search Visibility"]
 ---
 

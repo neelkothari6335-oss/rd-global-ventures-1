@@ -4,8 +4,8 @@ date: "2026-12-14"
 excerpt: "Questions to assess customer demand, operating capacity, localisation and professional requirements before entering a new market."
 category: "Business Advisory & Consultancy"
 author: "RD Global Ventures"
-cover: "/assets/blog-covers/editorial-default.svg"
-cover_alt: "Editorial illustration for international business expansion"
+cover: "/assets/blog-covers/india-uae-market-entry.svg"
+cover_alt: "Editorial visual showing market entry planning for India and the UAE"
 tags: ["Market Entry","India","UAE","Business Advisory","Expansion Planning"]
 ---
 

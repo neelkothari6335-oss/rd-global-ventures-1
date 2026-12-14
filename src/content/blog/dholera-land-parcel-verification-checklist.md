@@ -5,7 +5,7 @@ excerpt: "A cautious checklist for verifying the exact land parcel, records, per
 category: "Real Estate & Investment Advisory"
 author: "RD Global Ventures"
 cover: "/assets/blog-covers/responsible-dholera-sir-content.svg"
-cover_alt: "Editorial illustration for Dholera SIR property due diligence"
+cover_alt: "Editorial visual showing parcel boundaries and land verification for Dholera SIR"
 tags: ["Dholera SIR","Land Due Diligence","Property Verification","Real Estate Advisory"]
 ---
 
