@@ -161,3 +161,18 @@ a:active,button:active{transform:scale(.985)}button,a{-webkit-tap-highlight-colo
 .page-hero{position:relative}
 .page-hero-watermark{position:absolute;right:max(28px,calc((100vw - 1240px)/2));bottom:28px;width:150px;max-height:54px;object-fit:contain;opacity:.88;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6));pointer-events:none}
 @media(max-width:640px){.article-image .article-watermark{width:92px;right:12px;top:12px}.page-hero-watermark{right:18px;bottom:18px;width:112px}}
+
+
+/* Visual consistency fixes: align paired content columns and balance editorial cards. */
+.home-expertise .intro-grid{align-items:start}
+.home-expertise .intro-grid>div{min-width:0}
+.home-expertise .intro-grid h3{margin:0 0 18px;min-height:2.2em}
+.article-card{display:flex;flex-direction:column;height:100%}
+.article-card h3{line-height:1.2}
+.article-card p{flex:1 0 auto}
+.article-card .text-link{align-self:flex-start;margin-top:auto}
+.article-image{background:#e9e5dc}
+.article-image>img:first-child{display:block;width:100%;height:100%;object-fit:cover}
+.article-image .article-watermark{position:absolute;top:14px;right:16px;width:112px;height:auto;max-height:48px;object-fit:contain;z-index:1;pointer-events:none}
+@media(max-width:800px){.home-expertise .intro-grid{align-items:start;gap:26px}.home-expertise .intro-grid h3{min-height:0}}
+@media(max-width:540px){.article-image{height:220px}}
