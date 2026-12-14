@@ -4,8 +4,8 @@ date: "2026-12-14"
 excerpt: "A practical guide to consistent business details, useful local pages and answer-ready information for local discovery."
 category: "SEO, AEO & GEO"
 author: "RD Global Ventures"
-cover: "/assets/blog-covers/making-brand-information-ai-readable.svg"
-cover_alt: "Editorial visual showing accurate business details and local search discovery"
+cover: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=85"
+cover_alt: "Photograph of a real retail storefront representing accurate local business information"
 tags: ["Local SEO","AEO","GEO","Business Information","Search Visibility"]
 ---
 
