@@ -24,6 +24,12 @@ try {
     ['/about', 'About RD Global Ventures | Business Transformation', 'Learn about RD Global Ventures and its integrated business, digital and advisory approach.'],
     ['/services', 'Business, Digital & Technology Services | RD Global Ventures', 'Explore digital marketing, SEO, AEO, GEO, AI, software development, business consultancy and real estate advisory services.'],
     ['/services/seo-aeo-geo', 'SEO, AEO & GEO Services | RD Global Ventures', 'Improve your website foundations, answer-focused content and brand clarity for search engines and AI discovery experiences.'],
+    ['/services/digital-marketing-brand-management', 'Digital Marketing & Brand Management | RD Global Ventures', 'Brand positioning, digital channels, content planning and measurable lead-generation journeys.'],
+    ['/services/ai-digital-transformation', 'AI & Digital Transformation | RD Global Ventures', 'Practical AI enablement, workflow automation, system integration and responsible digital transformation.'],
+    ['/services/software-technology-development', 'Software & Technology Development | RD Global Ventures', 'Websites, digital platforms, ERP and CRM planning, software development and system integration.'],
+    ['/services/business-advisory-consultancy', 'Business Advisory & Consultancy | RD Global Ventures', 'Business strategy, market expansion planning, operating priorities and practical growth advisory.'],
+    ['/services/corporate-management-consultancy', 'Corporate Management Consultancy | RD Global Ventures', 'Management systems, HR and administration coordination, finance processes and management reporting.'],
+    ['/services/real-estate-investment-advisory', 'Real Estate & Investment Advisory | RD Global Ventures', 'Property enquiry support, land due diligence preparation and informed real estate decision-making.'],
     ['/industries', 'Industries We Serve | RD Global Ventures', 'Business and technology capabilities across multiple industry sectors.'],
     ['/vision', 'Our Vision | RD Global Ventures', 'Our perspective on long-term business growth, responsible innovation and progress.'],
     ['/careers', 'Careers | RD Global Ventures', 'Career enquiries and opportunities at RD Global Ventures.'],
@@ -127,6 +133,24 @@ try {
           ['How do you measure progress?', 'We review search impressions, clicks, queries, indexing, landing-page performance and qualified enquiries. AI answer checks are recorded with platform, prompt and date because outputs vary.'],
           ['Do you create separate pages for every city?', 'Only where there is a genuine local service proposition and useful distinct information.']
         ].map(([q,a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } }))
+      });
+    }
+    const servicePage = {
+      '/services/digital-marketing-brand-management': ['Digital Marketing & Brand Management', 'Brand positioning, digital channels, content planning and measurable lead-generation journeys.'],
+      '/services/ai-digital-transformation': ['AI & Digital Transformation', 'Practical AI enablement, workflow automation, system integration and responsible digital transformation.'],
+      '/services/software-technology-development': ['Software & Technology Development', 'Websites, digital platforms, ERP and CRM planning, software development and system integration.'],
+      '/services/business-advisory-consultancy': ['Business Advisory & Consultancy', 'Business strategy, market expansion planning, operating priorities and practical growth advisory.'],
+      '/services/corporate-management-consultancy': ['Corporate Management Consultancy', 'Management systems, HR and administration coordination, finance processes and management reporting.'],
+      '/services/real-estate-investment-advisory': ['Real Estate & Investment Advisory', 'Property enquiry support, land due diligence preparation and informed real estate decision-making.']
+    }[url];
+    if (servicePage) {
+      graph.push({
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: servicePage[0],
+        description: servicePage[1],
+        provider: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+        areaServed: ['India', 'United Arab Emirates']
       });
     }
     if (url === '/services') {
