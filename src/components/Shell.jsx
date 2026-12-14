@@ -116,6 +116,7 @@ export function Layout({children}){
       '/':'RD Global Ventures | Strategy, Innovation & Growth',
       '/about':'About RD Global Ventures | Business Transformation',
       '/services':'Business, Digital & Technology Services | RD Global Ventures',
+      '/services/seo-aeo-geo':'SEO, AEO & GEO Services | RD Global Ventures',
       '/industries':'Industries We Serve | RD Global Ventures',
       '/vision':'Our Vision | RD Global Ventures',
       '/careers':'Careers | RD Global Ventures',
@@ -128,6 +129,7 @@ export function Layout({children}){
     const descriptions={
       '/':'RD Global Ventures brings business strategy, digital innovation, technology and advisory capabilities together to help organisations establish, transform and scale.',
       '/services':'Explore digital marketing, SEO, AEO, GEO, AI, software development, business consultancy and real estate advisory services.',
+      '/services/seo-aeo-geo':'Technical website improvements, answer-focused content and clear business information for search and AI discovery experiences.',
       '/dholera-sir':'Information and property advisory perspectives for people exploring Dholera Special Investment Region in Gujarat.',
       '/dholera-times':'News, infrastructure updates, project milestones and information from Dholera SIR, Gujarat.',
       '/blog':'Practical insights on business growth, technology, digital discovery and emerging opportunities.',
