@@ -23,6 +23,7 @@ try {
     ['/', 'RD Global Ventures | Strategy, Innovation & Growth', 'Business transformation, digital growth, technology and advisory capabilities.'],
     ['/about', 'About RD Global Ventures | Business Transformation', 'Learn about RD Global Ventures and its integrated business, digital and advisory approach.'],
     ['/services', 'Business, Digital & Technology Services | RD Global Ventures', 'Explore digital marketing, SEO, AEO, GEO, AI, software development, business consultancy and real estate advisory services.'],
+    ['/services/seo-aeo-geo', 'SEO, AEO & GEO Services | RD Global Ventures', 'Improve your website foundations, answer-focused content and brand clarity for search engines and AI discovery experiences.'],
     ['/industries', 'Industries We Serve | RD Global Ventures', 'Business and technology capabilities across multiple industry sectors.'],
     ['/vision', 'Our Vision | RD Global Ventures', 'Our perspective on long-term business growth, responsible innovation and progress.'],
     ['/careers', 'Careers | RD Global Ventures', 'Career enquiries and opportunities at RD Global Ventures.'],
@@ -105,6 +106,27 @@ try {
         url: SITE_URL + '/',
         publisher: { '@id': SITE_URL + '/#organization' },
         inLanguage: 'en'
+      });
+    }
+    if (url === '/services/seo-aeo-geo') {
+      graph.push({
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'SEO, AEO & GEO Services',
+        serviceType: ['Search Engine Optimisation', 'Answer Engine Optimisation', 'Generative Engine Optimisation'],
+        description: 'Technical website improvements, answer-focused content and clear business information for search and AI discovery.',
+        provider: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+        areaServed: ['India', 'United Arab Emirates']
+      });
+      graph.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          ['Can you guarantee that ChatGPT or Gemini will recommend my business?', 'No. Third-party AI systems control their own outputs. We can improve the clarity, accessibility and credibility of public information, but cannot guarantee a mention or recommendation.'],
+          ['Does AEO replace SEO?', 'No. AEO complements SEO. Accessible, relevant, useful content and sound technical foundations remain important.'],
+          ['How do you measure progress?', 'We review search impressions, clicks, queries, indexing, landing-page performance and qualified enquiries. AI answer checks are recorded with platform, prompt and date because outputs vary.'],
+          ['Do you create separate pages for every city?', 'Only where there is a genuine local service proposition and useful distinct information.']
+        ].map(([q,a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } }))
       });
     }
     if (url === '/services') {
