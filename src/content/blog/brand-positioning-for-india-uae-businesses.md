@@ -4,8 +4,8 @@ date: "2026-12-14"
 excerpt: "How to communicate one clear brand promise while adapting messages to different customer contexts in India and the UAE."
 category: "Digital Marketing & Brand Management"
 author: "RD Global Ventures"
-cover: "/assets/blog-covers/brand-positioning-india-uae.svg"
-cover_alt: "Editorial visual showing a unified brand strategy across India and the UAE"
+cover: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1600&q=85"
+cover_alt: "Photograph of business professionals discussing brand strategy around a meeting table"
 tags: ["Brand Positioning","India","UAE","Digital Marketing","Brand Management"]
 ---
 
