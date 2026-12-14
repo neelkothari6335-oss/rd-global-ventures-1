@@ -4,8 +4,8 @@ date: "2026-12-14"
 excerpt: "A practical governance checklist for organisations introducing AI into internal and customer-facing processes."
 category: "AI & Digital Transformation"
 author: "RD Global Ventures"
-cover: "/assets/blog-covers/ai-workflow-governance.svg"
-cover_alt: "Editorial visual showing AI workflow review, human approval and accountability"
+cover: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=85"
+cover_alt: "Photograph of a developer reviewing code on a computer as part of a supervised technology workflow"
 tags: ["AI Governance","Human Review","Data Protection","Workflow Automation"]
 ---
 
