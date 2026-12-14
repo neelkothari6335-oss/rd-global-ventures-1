@@ -4,8 +4,8 @@ date: "2026-12-14"
 excerpt: "Understand the different roles of ERP and CRM systems and how to evaluate process fit before selecting software."
 category: "Software & Technology Development"
 author: "RD Global Ventures"
-cover: "/assets/blog-covers/erp-crm-business-systems.svg"
-cover_alt: "Editorial visual comparing connected ERP and CRM business systems"
+cover: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=85"
+cover_alt: "Photograph of a business analytics dashboard displayed on a laptop"
 tags: ["ERP","CRM","Business Software","System Integration","Digital Operations"]
 ---
 
