@@ -4,8 +4,8 @@ date: "2026-12-14"
 excerpt: "A cautious checklist for verifying the exact land parcel, records, permitted use, access and infrastructure before a Dholera SIR transaction."
 category: "Real Estate & Investment Advisory"
 author: "RD Global Ventures"
-cover: "/assets/blog-covers/responsible-dholera-sir-content.svg"
-cover_alt: "Editorial visual showing parcel boundaries and land verification for Dholera SIR"
+cover: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=1600&q=85"
+cover_alt: "Photograph of an open land parcel viewed from above for site selection and verification"
 tags: ["Dholera SIR","Land Due Diligence","Property Verification","Real Estate Advisory"]
 ---
 
