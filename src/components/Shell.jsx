@@ -2,7 +2,6 @@ import React,{useEffect,useState,useRef}from'react';
 import{Link,useLocation}from'react-router-dom';
 import{ArrowUpRight,Menu,X,Instagram,Linkedin,MoveUpRight}from'lucide-react';
 import{motion,AnimatePresence,animate,useReducedMotion,useMotionValue,useSpring,useTransform,useScroll}from'framer-motion';
-import * as THREE from 'three';
 
 const assetPath=(path)=>{
   const value=String(path||'');
@@ -200,114 +199,41 @@ export function Reveal({children,className='',delay=0}){
 }
 
 export function PremiumScene({variant="hero"}) {
-  const hostRef=useRef(null);
   const reduceMotion=useReducedMotion();
+  const sceneRef=useRef(null);
+  const px=useMotionValue(0);
+  const py=useMotionValue(0);
+  const sx=useSpring(px,{stiffness:90,damping:22,mass:.7});
+  const sy=useSpring(py,{stiffness:90,damping:22,mass:.7});
+  const rotateY=useTransform(sx,[-1,1],[-13,13]);
+  const rotateX=useTransform(sy,[-1,1],[10,-10]);
   useEffect(()=>{
-    const host=hostRef.current;
-    if(!host) return;
-    let renderer,frame=0,observer,disposed=false;
-    const scene=new THREE.Scene();
-    scene.fog=new THREE.FogExp2(0x071522,.035);
-    const camera=new THREE.PerspectiveCamera(42,1,.1,100);
-    camera.position.set(0,.2,10);
-    const world=new THREE.Group();
-    scene.add(world);
-    const gold=new THREE.MeshStandardMaterial({color:0xc7a66a,metalness:.92,roughness:.22,emissive:0x6b4516,emissiveIntensity:.45});
-    const paleGold=new THREE.MeshStandardMaterial({color:0xf2d7a0,metalness:.78,roughness:.18,emissive:0x9b6c2b,emissiveIntensity:.75});
-    const glass=new THREE.MeshPhysicalMaterial({color:0x163a50,metalness:.35,roughness:.12,transparent:true,opacity:.32,transmission:.25,thickness:.8,clearcoat:1});
-    const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.02,4),glass);
-    world.add(core);
-    const inner=new THREE.Mesh(new THREE.IcosahedronGeometry(.66,3),new THREE.MeshStandardMaterial({color:0x1a4056,metalness:.8,roughness:.2,emissive:0x102d45,emissiveIntensity:1.2,wireframe:true}));
-    world.add(inner);
-    const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(1.22,2),new THREE.MeshBasicMaterial({color:0xd9b878,wireframe:true,transparent:true,opacity:.24}));
-    world.add(wire);
-    const rings=[];
-    [[1.8,.012,0,0,.22],[2.25,.009,.7,.35,-.42],[2.75,.006,1.2,-.5,.16],[3.25,.004,.2,1.1,.62]].forEach(([radius,tube,rx,ry,rz],i)=>{
-      const mesh=new THREE.Mesh(new THREE.TorusGeometry(radius,tube,12,220),i%2?paleGold:gold);
-      mesh.rotation.set(rx,ry,rz);world.add(mesh);rings.push(mesh);
-      const orbit=new THREE.Mesh(new THREE.SphereGeometry(i===0?.075:.045,20,20),paleGold);
-      const pivot=new THREE.Group();pivot.rotation.set(rx,ry,rz);pivot.add(orbit);world.add(pivot);rings.push(pivot);
-    });
-    const halo=new THREE.Mesh(new THREE.TorusGeometry(3.65,.018,8,240),new THREE.MeshBasicMaterial({color:0x8f744a,transparent:true,opacity:.42}));
-    halo.rotation.set(1.08,.2,.3);world.add(halo);
-    const starsCount=1900,positions=new Float32Array(starsCount*3),sizes=new Float32Array(starsCount);
-    for(let i=0;i<starsCount;i++){
-      const radius=3.5+Math.random()*11,theta=Math.random()*Math.PI*2,phi=Math.acos(2*Math.random()-1);
-      positions[i*3]=radius*Math.sin(phi)*Math.cos(theta);
-      positions[i*3+1]=radius*Math.sin(phi)*Math.sin(theta);
-      positions[i*3+2]=radius*Math.cos(phi);
-      sizes[i]=.4+Math.random()*1.8;
-    }
-    const starGeo=new THREE.BufferGeometry();
-    starGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
-    starGeo.setAttribute('size',new THREE.BufferAttribute(sizes,1));
-    const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xd7bd8b,size:.027,transparent:true,opacity:.8,sizeAttenuation:true,blending:THREE.AdditiveBlending,depthWrite:false}));
-    scene.add(stars);
-    const dustCount=850,dustPositions=new Float32Array(dustCount*3);
-    for(let i=0;i<dustCount;i++){dustPositions[i*3]=(Math.random()-.5)*13;dustPositions[i*3+1]=(Math.random()-.5)*8;dustPositions[i*3+2]=(Math.random()-.5)*7;}
-    const dustGeo=new THREE.BufferGeometry();dustGeo.setAttribute('position',new THREE.BufferAttribute(dustPositions,3));
-    const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xf4d9a2,size:.018,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));
-    scene.add(dust);
-    const grid=new THREE.GridHelper(22,44,0x8b7149,0x234052);
-    grid.position.y=-3.35;grid.material.transparent=true;grid.material.opacity=.18;scene.add(grid);
-    const ambient=new THREE.AmbientLight(0x9ab4c6,.9);scene.add(ambient);
-    const key=new THREE.PointLight(0xe4bd78,85,18);key.position.set(3,3,5);scene.add(key);
-    const blue=new THREE.PointLight(0x28658b,65,16);blue.position.set(-4,-1,2);scene.add(blue);
-    const rim=new THREE.PointLight(0xd9a95e,45,14);rim.position.set(0,4,-4);scene.add(rim);
-    let targetX=0,targetY=0,pointerX=0,pointerY=0;
-    const onMove=(e)=>{const r=host.getBoundingClientRect();targetX=((e.clientX-r.left)/r.width-.5)*.6;targetY=((e.clientY-r.top)/r.height-.5)*.4;};
-    const onLeave=()=>{targetX=0;targetY=0;};
-    host.addEventListener('pointermove',onMove,{passive:true});host.addEventListener('pointerleave',onLeave,{passive:true});
-    const resize=()=>{
-      if(!renderer)return;
-      const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);
-      renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
+    if(reduceMotion||!sceneRef.current) return;
+    const surface=sceneRef.current.parentElement;
+    if(!surface) return;
+    const onMove=(event)=>{
+      const rect=surface.getBoundingClientRect();
+      px.set(((event.clientX-rect.left)/rect.width-.5)*2);
+      py.set(((event.clientY-rect.top)/rect.height-.5)*2);
     };
-    try{
-      renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
-      renderer.setSize(Math.max(1,host.clientWidth),Math.max(1,host.clientHeight),false);
-      renderer.outputColorSpace=THREE.SRGBColorSpace;
-      renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
-      renderer.domElement.className='vfx-webgl-canvas';renderer.domElement.setAttribute('aria-hidden','true');
-      host.appendChild(renderer.domElement);
-    }catch(error){host.classList.add('vfx-fallback');}
-    window.addEventListener('resize',resize,{passive:true});resize();
-    let visible=true;
-    if('IntersectionObserver'in window){observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;});observer.observe(host);}
-    const clock=new THREE.Clock();
-    const render=()=>{
-      if(disposed)return;
-      frame=requestAnimationFrame(render);
-      if(!renderer||!visible)return;
-      const t=clock.getElapsedTime();
-      pointerX+=(targetX-pointerX)*.035;pointerY+=(targetY-pointerY)*.035;
-      world.rotation.y=pointerX+Math.sin(t*.16)*.13;
-      world.rotation.x=pointerY+Math.cos(t*.13)*.08;
-      world.rotation.z=Math.sin(t*.11)*.045;
-      core.rotation.y=t*.11;core.rotation.x=t*.07;
-      inner.rotation.y=-t*.19;inner.rotation.z=t*.12;
-      wire.rotation.y=t*-.055;wire.rotation.x=t*.035;
-      rings.forEach((item,i)=>{if(item.isGroup){item.rotation.y+=.002+(i*.00015);}else item.rotation.z+=.0008+(i*.0002);});
-      halo.rotation.z=t*.035;
-      stars.rotation.y=t*.006;dust.rotation.y=-t*.009;dust.rotation.x=Math.sin(t*.08)*.06;
-      camera.position.x=pointerX*.75;camera.position.y=.2-pointerY*.55;camera.lookAt(0,0,0);
-      if(!reduceMotion){key.intensity=78+Math.sin(t*1.4)*12;blue.intensity=58+Math.cos(t*.9)*9;}
-      renderer.render(scene,camera);
-      if(reduceMotion)cancelAnimationFrame(frame);
-    };
-    if(renderer){if(reduceMotion)renderer.render(scene,camera);else render();}
-    return()=>{
-      disposed=true;cancelAnimationFrame(frame);observer?.disconnect();
-      window.removeEventListener('resize',resize);
-      host.removeEventListener('pointermove',onMove);host.removeEventListener('pointerleave',onLeave);
-      scene.traverse(o=>{o.geometry?.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});
-      renderer?.dispose();if(renderer?.domElement.parentNode===host)host.removeChild(renderer.domElement);
-    };
-  },[reduceMotion,variant]);
-  return <div ref={hostRef} className={`premium-scene premium-scene-${variant} vfx-stage`} aria-hidden="true">
-    <div className="vfx-vignette"/><div className="vfx-scanlines"/><div className="vfx-light-leak"/>
+    const reset=()=>{px.set(0);py.set(0)};
+    surface.addEventListener('pointermove',onMove,{passive:true});
+    surface.addEventListener('pointerleave',reset,{passive:true});
+    return()=>{surface.removeEventListener('pointermove',onMove);surface.removeEventListener('pointerleave',reset)};
+  },[reduceMotion,px,py]);
+  return <div ref={sceneRef} className={`premium-scene premium-scene-${variant}`} aria-hidden="true">
+    <motion.div className="premium-scene-orbit" style={reduceMotion?{}:{rotateX,rotateY}} animate={reduceMotion?{}:{rotateZ:[0,360]}} transition={{rotateZ:{duration:64,repeat:Infinity,ease:"linear"}}}>
+      <motion.svg viewBox="0 0 600 600" className="premium-orbit-svg" initial={false}>
+        <motion.circle cx="300" cy="300" r="238" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="3 12" initial={{pathLength:0,opacity:.2}} animate={{pathLength:1,opacity:.7}} transition={{duration:2.4,ease:[.22,1,.36,1]}}/>
+        <motion.circle cx="300" cy="300" r="184" fill="none" stroke="currentColor" strokeWidth="1.2" initial={{pathLength:0}} animate={{pathLength:1}} transition={{duration:3,delay:.2,ease:"easeInOut"}}/>
+        <motion.circle cx="300" cy="300" r="118" fill="none" stroke="currentColor" strokeWidth="1" opacity=".55" initial={{scale:.7,opacity:0}} animate={{scale:[.7,1,1],opacity:[0,.7,.45]}} transition={{duration:2.2,ease:"easeOut"}}/>
+        <motion.path d="M300 38V562 M38 300H562 M115 115L485 485 M485 115L115 485" fill="none" stroke="currentColor" strokeWidth="1" opacity=".5" initial={{pathLength:0}} animate={{pathLength:1}} transition={{duration:2.6,delay:.35,ease:"easeInOut"}}/>
+        <motion.circle cx="300" cy="300" r="8" fill="currentColor" animate={{scale:[1,1.45,1],opacity:[.65,1,.65]}} transition={{duration:3.8,repeat:Infinity,ease:"easeInOut"}}/>
+      </motion.svg>
+      <motion.span className="premium-orbit-node node-one" animate={reduceMotion?{}:{rotateZ:-360}} transition={{duration:64,repeat:Infinity,ease:"linear"}}/>
+      <motion.span className="premium-orbit-node node-two" animate={reduceMotion?{}:{rotateZ:-360}} transition={{duration:48,repeat:Infinity,ease:"linear"}}/>
+    </motion.div>
+    <motion.div className="premium-scene-glow" animate={reduceMotion?{}:{scale:[.92,1.08,.92],opacity:[.22,.42,.22]}} transition={{duration:9,repeat:Infinity,ease:"easeInOut"}}/>
   </div>;
 }
 
