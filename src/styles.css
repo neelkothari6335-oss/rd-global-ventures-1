@@ -403,3 +403,72 @@ main .legal-copy p {
   .service-scope-card,.framework-grid .industry-card {min-height:205px !important}
   main p,main li,main blockquote {text-align:justify !important}
 }
+
+
+/* ULTRA-PREMIUM MOTION SYSTEM — Motion for React
+   Layered depth, 3D perspective, SVG line drawing, scroll-linked progress,
+   pointer-responsive hero scenes and refined card interactions. */
+.hero,.page-hero,.dholera-feature {isolation:isolate;perspective:1400px;transform-style:preserve-3d}
+.premium-scene {
+  position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;
+  color:rgba(205,174,119,.72);perspective:1200px;transform-style:preserve-3d;
+}
+.premium-scene-home,.premium-scene-page {pointer-events:none}
+.premium-scene-home {left:auto;width:min(62vw,900px);inset-block:0;right:-4%;opacity:.8}
+.premium-scene-page {left:auto;width:min(52vw,760px);inset-block:0;right:-5%;opacity:.55}
+.premium-scene-orbit {
+  position:absolute;width:min(58vw,760px);aspect-ratio:1;right:2%;top:50%;
+  transform:translateY(-50%);transform-style:preserve-3d;
+  filter:drop-shadow(0 0 34px rgba(198,165,107,.16));
+}
+.premium-scene-page .premium-scene-orbit {width:min(48vw,650px);right:0}
+.premium-orbit-svg {width:100%;height:100%;overflow:visible}
+.premium-orbit-node {
+  position:absolute;display:block;width:10px;height:10px;border-radius:50%;
+  background:#e5c58d;box-shadow:0 0 22px 7px rgba(198,165,107,.35);
+}
+.premium-orbit-node.node-one {top:10%;left:50%}
+.premium-orbit-node.node-two {bottom:19%;right:12%;width:6px;height:6px}
+.premium-scene-glow {
+  position:absolute;width:38%;aspect-ratio:1;right:20%;top:28%;border-radius:50%;
+  background:radial-gradient(circle,rgba(198,165,107,.2),rgba(198,165,107,0) 68%);
+  filter:blur(10px)
+}
+.hero-content,.page-hero>.container {position:relative;z-index:3}
+.hero-image {transform-origin:50% 50%;will-change:transform}
+.page-hero {overflow:hidden}
+.page-hero>.container {z-index:4}
+.hero .premium-scene {z-index:2}
+.page-hero .premium-scene {z-index:2}
+.hero .hero-grain {z-index:2}
+.hero .hero-content {z-index:4}
+.hero-side-note {z-index:4}
+.service-card,.industry-card,.article-card,.service-scope-card,.framework-grid .industry-card {
+  transform-style:preserve-3d;backface-visibility:hidden;
+}
+.service-card:hover,.industry-card:hover,.article-card:hover,.service-scope-card:hover {
+  box-shadow:0 28px 65px rgba(8,22,34,.2);
+}
+.service-card .service-card-copy,.industry-card>div,.article-card>* {
+  transform:translateZ(18px);
+}
+.page-hero .eyebrow {animation:premiumEyebrowIn .9s cubic-bezier(.16,1,.3,1) both}
+.page-hero h1 {animation:premiumTitleIn 1.15s cubic-bezier(.16,1,.3,1) .08s both}
+.page-hero p {animation:premiumTitleIn 1.05s cubic-bezier(.16,1,.3,1) .2s both}
+@keyframes premiumEyebrowIn {from{opacity:0;letter-spacing:.32em;transform:translateY(12px)}to{opacity:1;letter-spacing:.19em;transform:translateY(0)}}
+@keyframes premiumTitleIn {from{opacity:0;transform:translate3d(0,28px,0);filter:blur(9px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@media(max-width:800px) {
+  .premium-scene-home {width:100%;right:-35%;opacity:.42}
+  .premium-scene-page {width:100%;right:-42%;opacity:.3}
+  .premium-scene-orbit {width:95vw;right:-20%;top:45%}
+  .premium-scene-page .premium-scene-orbit {width:88vw;right:-25%}
+}
+@media(max-width:540px) {
+  .premium-scene-home {right:-48%;opacity:.28}
+  .premium-scene-page {right:-55%;opacity:.22}
+  .premium-scene-glow {opacity:.18}
+}
+@media(prefers-reduced-motion:reduce) {
+  .premium-scene {display:none}
+  .page-hero .eyebrow,.page-hero h1,.page-hero p {animation:none}
+}
