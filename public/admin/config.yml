@@ -1,12 +1,12 @@
 backend:
   name: github
-  repo: YOUR_GITHUB_USERNAME/rd-global-ventures
+  repo: neelkothari6335-oss/rd-global-ventures-1
   branch: main
   base_url: https://YOUR-OAUTH-PROXY-DOMAIN
   auth_endpoint: auth
 media_folder: public/uploads
 public_folder: /uploads
-site_url: https://rdglobalventures.com
+site_url: https://www.rdglobalventures.com
 publish_mode: editorial_workflow
 show_preview_links: true
 collections:
