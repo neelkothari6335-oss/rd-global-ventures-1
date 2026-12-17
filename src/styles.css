@@ -472,31 +472,3 @@ main .legal-copy p {
   .premium-scene {display:none}
   .page-hero .eyebrow,.page-hero h1,.page-hero p {animation:none}
 }
-
-
-/* TRUE REAL-TIME 3D / VFX STAGE — Three.js WebGL */
-.hero,.page-hero {position:relative;isolation:isolate;overflow:hidden;background-color:#071522}
-.vfx-stage {
-  position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:auto;
-  perspective:1400px;transform-style:preserve-3d;
-  background:radial-gradient(ellipse at 72% 46%,rgba(19,54,75,.52),transparent 48%),linear-gradient(115deg,#071522 0%,#0b1d2c 48%,#07131e 100%);
-}
-.vfx-webgl-canvas {position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.96}
-.vfx-vignette {position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 55% 48%,transparent 28%,rgba(2,9,15,.28) 72%,rgba(2,8,13,.68) 100%)}
-.vfx-scanlines {position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.10;background:repeating-linear-gradient(0deg,transparent 0px,transparent 3px,rgba(220,194,147,.13) 4px)}
-.vfx-light-leak {position:absolute;z-index:2;pointer-events:none;width:50vw;height:50vw;right:-12%;top:-38%;border-radius:50%;background:radial-gradient(circle,rgba(197,158,91,.13),rgba(31,90,119,.06) 38%,transparent 68%);filter:blur(22px);animation:vfxLeak 12s ease-in-out infinite alternate}
-@keyframes vfxLeak {from{transform:translate3d(-5%,2%,0) scale(.88);opacity:.55}to{transform:translate3d(3%,9%,0) scale(1.12);opacity:1}}
-.hero .hero-image {position:absolute;inset:0;z-index:0}
-.hero .premium-scene {z-index:1}
-.hero .hero-content,.hero .hero-grain,.hero .hero-side-note {position:relative;z-index:4}
-.page-hero {background-image:linear-gradient(90deg,rgba(4,15,24,.92),rgba(4,15,24,.38)) !important}
-.page-hero .premium-scene {z-index:1}
-.page-hero>.container,.page-hero-watermark {position:relative;z-index:4}
-.vfx-fallback {background:radial-gradient(circle at 72% 45%,rgba(207,166,97,.22),transparent 36%),linear-gradient(120deg,#071522,#15354a,#071522)}
-@media(max-width:800px){
- .vfx-stage {opacity:.76}
- .vfx-webgl-canvas {opacity:.78}
- .vfx-scanlines {opacity:.055}
- .vfx-light-leak {width:90vw;height:90vw;right:-32%;top:-18%}
-}
-@media(prefers-reduced-motion:reduce){.vfx-light-leak{animation:none}}
