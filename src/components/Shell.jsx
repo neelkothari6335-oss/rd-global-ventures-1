@@ -1,7 +1,7 @@
 import React,{useEffect,useState}from'react';
 import{Link,useLocation}from'react-router-dom';
 import{ArrowUpRight,Menu,X,Instagram,Linkedin,MoveUpRight}from'lucide-react';
-import{motion,AnimatePresence}from'framer-motion';
+import{motion,AnimatePresence,animate,useReducedMotion}from'framer-motion';
 
 const assetPath=(path)=>{
   const value=String(path||'');
@@ -107,6 +107,28 @@ export function Footer(){
   </footer>;
 }
 
+function MotionEnhancer({pathname}) {
+  const reduceMotion = useReducedMotion();
+  useEffect(() => {
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    const selector = 'main .page-hero .container > *, main .section-pad, main section:not(.hero):not(.page-hero), main .service-card, main .industry-card, main .article-card, main .service-row, main .faq-item, main .contact-detail, main .stat-strip > div, main .section-heading, main .cta-inner > *, main .split-layout > *';
+    const unique = [...new Set(document.querySelectorAll(selector))];
+    const controls = [];
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        entry.target.classList.remove('motion-reveal-pending');
+        controls.push(animate(entry.target, {opacity:1,y:0,filter:'blur(0px)'}, {duration:.72,ease:[.22,1,.36,1]}));
+      });
+    }, {threshold:.08,rootMargin:'0px 0px -45px 0px'});
+    unique.forEach((el) => { el.classList.add('motion-reveal-pending'); observer.observe(el); });
+    const heroItems = [...document.querySelectorAll('main .hero-content > *')];
+    heroItems.forEach((el,index) => controls.push(animate(el, {opacity:[0,1],y:[24,0],filter:['blur(6px)','blur(0px)']}, {duration:.85,delay:.12+index*.11,ease:[.22,1,.36,1]})));
+    return () => { observer.disconnect(); controls.forEach((control) => control.stop()); unique.forEach((el) => el.classList.remove('motion-reveal-pending')); };
+  }, [pathname,reduceMotion]);
+  return null;
+}
 export function Layout({children}){
   const loc=useLocation();
 
@@ -154,6 +176,7 @@ export function Layout({children}){
 
   return <>
     <Header/>
+    <MotionEnhancer pathname={loc.pathname}/>
     <AnimatePresence mode="wait">
       <motion.main key={loc.pathname} initial={{opacity:0,y:18,filter:'blur(5px)'}} animate={{opacity:1,y:0,filter:'blur(0px)'}} exit={{opacity:0,y:-12,filter:'blur(3px)'}} transition={{duration:.42,ease:[.22,1,.36,1]}}>
         {children}
