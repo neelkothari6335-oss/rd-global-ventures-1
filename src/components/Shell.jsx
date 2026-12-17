@@ -1,7 +1,7 @@
 import React,{useEffect,useState}from'react';
 import{Link,useLocation}from'react-router-dom';
 import{ArrowUpRight,Menu,X,Instagram,Linkedin,MoveUpRight}from'lucide-react';
-import{motion,AnimatePresence,animate,useReducedMotion}from'framer-motion';
+import{motion,AnimatePresence,animate,useReducedMotion,useMotionValue,useSpring,useTransform,useScroll}from'framer-motion';
 
 const assetPath=(path)=>{
   const value=String(path||'');
@@ -26,23 +26,14 @@ const resourceLinks=[['Business insights','/blog'],['Common questions','/faqs']]
 
 export function Header(){
   const[open,setOpen]=useState(false);
-  const[progress,setProgress]=useState(0);
   const loc=useLocation();
+  const {scrollYProgress}=useScroll();
+  const progress=useSpring(scrollYProgress,{stiffness:110,damping:28,restDelta:.001});
 
   useEffect(()=>setOpen(false),[loc]);
 
-  useEffect(()=>{
-    const update=()=>{
-      const max=document.documentElement.scrollHeight-window.innerHeight;
-      setProgress(max>0?window.scrollY/max:0);
-    };
-    window.addEventListener('scroll',update,{passive:true});
-    update();
-    return()=>window.removeEventListener('scroll',update);
-  },[]);
-
   return <>
-    <motion.div className="scroll-progress" style={{scaleX:progress}}/>
+    <motion.div className="scroll-progress" style={{scaleX:progress,transformOrigin:"0% 50%"}}/>
     <header className="site-header">
       <Link to="/" className="logo" aria-label="RD Global Ventures home">
         {/* Header: retain the navy-blue and gold transparent symbol */}
@@ -207,8 +198,39 @@ export function Reveal({children,className='',delay=0}){
   </motion.div>;
 }
 
+export function PremiumScene({variant="hero"}) {
+  const reduceMotion=useReducedMotion();
+  const px=useMotionValue(0);
+  const py=useMotionValue(0);
+  const sx=useSpring(px,{stiffness:90,damping:22,mass:.7});
+  const sy=useSpring(py,{stiffness:90,damping:22,mass:.7});
+  const rotateY=useTransform(sx,[-1,1],[-13,13]);
+  const rotateX=useTransform(sy,[-1,1],[10,-10]);
+  const onMove=(event)=>{
+    if(reduceMotion) return;
+    const rect=event.currentTarget.getBoundingClientRect();
+    px.set(((event.clientX-rect.left)/rect.width-.5)*2);
+    py.set(((event.clientY-rect.top)/rect.height-.5)*2);
+  };
+  const reset=()=>{px.set(0);py.set(0)};
+  return <div className={`premium-scene premium-scene-${variant}`} aria-hidden="true" onPointerMove={onMove} onPointerLeave={reset}>
+    <motion.div className="premium-scene-orbit" style={reduceMotion?{}:{rotateX,rotateY}} animate={reduceMotion?{}:{rotateZ:[0,360]}} transition={{rotateZ:{duration:64,repeat:Infinity,ease:"linear"}}}>
+      <motion.svg viewBox="0 0 600 600" className="premium-orbit-svg" initial={false}>
+        <motion.circle cx="300" cy="300" r="238" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="3 12" initial={{pathLength:0,opacity:.2}} animate={{pathLength:1,opacity:.7}} transition={{duration:2.4,ease:[.22,1,.36,1]}}/>
+        <motion.circle cx="300" cy="300" r="184" fill="none" stroke="currentColor" strokeWidth="1.2" initial={{pathLength:0}} animate={{pathLength:1}} transition={{duration:3,delay:.2,ease:"easeInOut"}}/>
+        <motion.circle cx="300" cy="300" r="118" fill="none" stroke="currentColor" strokeWidth="1" opacity=".55" initial={{scale:.7,opacity:0}} animate={{scale:[.7,1,1],opacity:[0,.7,.45]}} transition={{duration:2.2,ease:"easeOut"}}/>
+        <motion.path d="M300 38V562 M38 300H562 M115 115L485 485 M485 115L115 485" fill="none" stroke="currentColor" strokeWidth="1" opacity=".5" initial={{pathLength:0}} animate={{pathLength:1}} transition={{duration:2.6,delay:.35,ease:"easeInOut"}}/>
+        <motion.circle cx="300" cy="300" r="8" fill="currentColor" animate={{scale:[1,1.45,1],opacity:[.65,1,.65]}} transition={{duration:3.8,repeat:Infinity,ease:"easeInOut"}}/>
+      </motion.svg>
+      <motion.span className="premium-orbit-node node-one" animate={reduceMotion?{}:{rotateZ:-360}} transition={{duration:64,repeat:Infinity,ease:"linear"}}/>
+      <motion.span className="premium-orbit-node node-two" animate={reduceMotion?{}:{rotateZ:-360}} transition={{duration:48,repeat:Infinity,ease:"linear"}}/>
+    </motion.div>
+    <motion.div className="premium-scene-glow" animate={reduceMotion?{}:{scale:[.92,1.08,.92],opacity:[.22,.42,.22]}} transition={{duration:9,repeat:Infinity,ease:"easeInOut"}}/>
+  </div>;
+}
+
 export function PageHero({eyebrow,title,desc,image,watermark=false}){
-  return <section className={`page-hero${watermark?" page-hero-watermarked":""}`} style={image?{backgroundImage:`linear-gradient(90deg,rgba(9,20,30,.92),rgba(9,20,30,.38)),url(${image})`}:{}}>
+  return <section className={`page-hero${watermark?" page-hero-watermarked":""}`} style={image?{backgroundImage:`linear-gradient(90deg,rgba(9,20,30,.92),rgba(9,20,30,.38)),url(${image})`}:{}}><PremiumScene variant="page"/>
     <div className="container">
       <span className="eyebrow">{eyebrow}</span>
       <h1>{title}</h1>
