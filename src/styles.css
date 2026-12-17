@@ -265,3 +265,141 @@ a:active,button:active{transform:scale(.985)}button,a{-webkit-tap-highlight-colo
 .header-cta:hover,.btn:hover,.socials a:hover { transform:translateY(-3px); }
 .hero-image { will-change:transform; }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } .motion-reveal-pending { opacity:1 !important; transform:none !important; filter:none !important; } }
+
+/* GLOBAL TYPOGRAPHY STANDARD — RD Global Ventures
+   All readable body copy across every route uses justified alignment. */
+main p,
+main li,
+main blockquote,
+main .lead,
+main .fine-print,
+main .notice,
+main .industry-card p,
+main .article-card p,
+main .service-row-copy p,
+main .service-row > div > p,
+main .faq-item p,
+main .prose p,
+main .prose li,
+main .editorial-note p,
+main .page-hero p,
+main .contact-detail a,
+main .careers-layout p,
+main .legal-copy p {
+  text-align: justify !important;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+/* Service scope cards: shorter, editorial image panels instead of tall empty boxes. */
+.service-scope-grid {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+.service-scope-card {
+  position: relative;
+  min-height: 245px !important;
+  height: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  color: #fff;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  border: 1px solid rgba(198,165,107,.22);
+  box-shadow: 0 12px 30px rgba(12,27,40,.10);
+  transition: transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease,background-position .7s ease;
+}
+.service-scope-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,rgba(9,22,34,.08),rgba(9,22,34,.24));
+  pointer-events: none;
+}
+.service-scope-card > div {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 26px 25px 27px !important;
+  flex: 0 0 auto;
+}
+.service-scope-card .eyebrow {
+  color: #e7c98e;
+  font-size: 9px;
+  letter-spacing: .15em;
+  margin-bottom: 14px;
+}
+.service-scope-card h3 {
+  color: #fff;
+  font-family: var(--display);
+  font-size: clamp(18px,1.55vw,23px);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -.025em;
+  margin: 0;
+  max-width: 440px;
+  text-shadow: 0 2px 14px rgba(0,0,0,.55);
+}
+.service-scope-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 44px rgba(12,27,40,.22);
+  background-position: center 46%;
+}
+
+/* Framework/practice cards also use relevant photography and clear, high-contrast copy. */
+.framework-grid .industry-card {
+  position: relative;
+  min-height: 245px;
+  display: flex;
+  align-items: flex-end;
+  color: #fff;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  isolation: isolate;
+}
+.framework-grid .industry-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg,rgba(10,23,35,.12),rgba(10,23,35,.9));
+}
+.framework-grid .industry-card:nth-child(1){background-image:url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=85')}
+.framework-grid .industry-card:nth-child(2){background-image:url('https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85')}
+.framework-grid .industry-card:nth-child(3){background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85')}
+.framework-grid .industry-card:nth-child(4){background-image:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85')}
+.framework-grid .industry-card:nth-child(5){background-image:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=85')}
+.framework-grid .industry-card:nth-child(6){background-image:url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85')}
+.framework-grid .industry-card > div {
+  width: 100%;
+  padding: 26px !important;
+  background: transparent;
+}
+.framework-grid .industry-card h3 {
+  color: #fff;
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 700;
+  text-shadow: 0 2px 12px rgba(0,0,0,.55);
+}
+.framework-grid .industry-card p {
+  color: rgba(255,255,255,.94);
+  font-size: 14px;
+  line-height: 1.65;
+  text-shadow: 0 1px 8px rgba(0,0,0,.55);
+}
+
+@media(max-width:800px) {
+  .service-scope-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .service-scope-card,.framework-grid .industry-card {min-height:220px !important}
+  .service-scope-card > div,.framework-grid .industry-card > div {padding:20px !important}
+}
+@media(max-width:540px) {
+  .service-scope-grid,.framework-grid {grid-template-columns:1fr}
+  .service-scope-card,.framework-grid .industry-card {min-height:205px !important}
+  main p,main li,main blockquote {text-align:justify !important}
+}
