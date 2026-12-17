@@ -183,3 +183,72 @@ a:active,button:active{transform:scale(.985)}button,a{-webkit-tap-highlight-colo
 .service-row-copy .eyebrow{display:block;color:#9b8158;font-size:10px;letter-spacing:.12em;margin-bottom:14px}
 .service-row{align-items:start}
 .service-row-copy h2{margin-top:0}
+
+
+/* December 2026: consistent editorial paragraph alignment */
+.prose p,
+.intro-grid p,
+.split-layout p,
+.service-row-copy p,
+.page-hero .container > p,
+.dholera-content p,
+.cta-inner p,
+.contact-grid > div > p,
+.faq-layout > div:first-child > p,
+.editorial-note p,
+.legal-copy p,
+.careers-layout p {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+/* December 2026: keep the mobile menu reachable at every scroll position.
+   The header remains sticky; the menu is anchored directly beneath it. */
+@media (max-width: 800px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+  }
+
+  .menu-toggle {
+    position: relative;
+    z-index: 82;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px;
+    color: var(--ink);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .mobile-nav {
+    display: block;
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    z-index: 79;
+    max-height: calc(100dvh - 72px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 24px max(20px, env(safe-area-inset-bottom));
+    box-shadow: 0 16px 28px rgba(5, 15, 24, .24);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .mobile-nav a {
+    min-height: 52px;
+    align-items: center;
+    font-size: 16px;
+    line-height: 1.4;
+    touch-action: manipulation;
+  }
+}
