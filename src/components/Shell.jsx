@@ -1,4 +1,4 @@
-import React,{useEffect,useState}from'react';
+import React,{useEffect,useState,useRef}from'react';
 import{Link,useLocation}from'react-router-dom';
 import{ArrowUpRight,Menu,X,Instagram,Linkedin,MoveUpRight}from'lucide-react';
 import{motion,AnimatePresence,animate,useReducedMotion,useMotionValue,useSpring,useTransform,useScroll}from'framer-motion';
@@ -200,20 +200,28 @@ export function Reveal({children,className='',delay=0}){
 
 export function PremiumScene({variant="hero"}) {
   const reduceMotion=useReducedMotion();
+  const sceneRef=useRef(null);
   const px=useMotionValue(0);
   const py=useMotionValue(0);
   const sx=useSpring(px,{stiffness:90,damping:22,mass:.7});
   const sy=useSpring(py,{stiffness:90,damping:22,mass:.7});
   const rotateY=useTransform(sx,[-1,1],[-13,13]);
   const rotateX=useTransform(sy,[-1,1],[10,-10]);
-  const onMove=(event)=>{
-    if(reduceMotion) return;
-    const rect=event.currentTarget.getBoundingClientRect();
-    px.set(((event.clientX-rect.left)/rect.width-.5)*2);
-    py.set(((event.clientY-rect.top)/rect.height-.5)*2);
-  };
-  const reset=()=>{px.set(0);py.set(0)};
-  return <div className={`premium-scene premium-scene-${variant}`} aria-hidden="true" onPointerMove={onMove} onPointerLeave={reset}>
+  useEffect(()=>{
+    if(reduceMotion||!sceneRef.current) return;
+    const surface=sceneRef.current.parentElement;
+    if(!surface) return;
+    const onMove=(event)=>{
+      const rect=surface.getBoundingClientRect();
+      px.set(((event.clientX-rect.left)/rect.width-.5)*2);
+      py.set(((event.clientY-rect.top)/rect.height-.5)*2);
+    };
+    const reset=()=>{px.set(0);py.set(0)};
+    surface.addEventListener('pointermove',onMove,{passive:true});
+    surface.addEventListener('pointerleave',reset,{passive:true});
+    return()=>{surface.removeEventListener('pointermove',onMove);surface.removeEventListener('pointerleave',reset)};
+  },[reduceMotion,px,py]);
+  return <div ref={sceneRef} className={`premium-scene premium-scene-${variant}`} aria-hidden="true">
     <motion.div className="premium-scene-orbit" style={reduceMotion?{}:{rotateX,rotateY}} animate={reduceMotion?{}:{rotateZ:[0,360]}} transition={{rotateZ:{duration:64,repeat:Infinity,ease:"linear"}}}>
       <motion.svg viewBox="0 0 600 600" className="premium-orbit-svg" initial={false}>
         <motion.circle cx="300" cy="300" r="238" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="3 12" initial={{pathLength:0,opacity:.2}} animate={{pathLength:1,opacity:.7}} transition={{duration:2.4,ease:[.22,1,.36,1]}}/>
