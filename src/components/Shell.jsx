@@ -163,7 +163,7 @@ export function Layout({children}){
       '/services/software-technology-development':'Website development, custom web platforms, ERP and CRM workflows, system integrations, testing and technical handover.',
       '/services/business-advisory-consultancy':'Business strategy, startup advisory, market-entry readiness, expansion planning, operating models and execution roadmaps.',
       '/services/corporate-management-consultancy':'Management systems, HR and administration coordination, finance processes, SOPs and management information reporting.',
-      '/services/real-estate-investment-advisory':'Property research, land due-diligence coordination, transaction readiness and Dholera SIR property information support.';
+      '/services/real-estate-investment-advisory':'Property research, land due-diligence coordination, transaction readiness and Dholera SIR property information support.',
       '/dholera-sir':'Information and property advisory perspectives for people exploring Dholera Special Investment Region in Gujarat.',
       '/dholera-times':'News, infrastructure updates, project milestones and information from Dholera SIR, Gujarat.',
       '/blog':'Practical insights on business growth, technology, digital discovery and emerging opportunities.',
