@@ -252,3 +252,16 @@ a:active,button:active{transform:scale(.985)}button,a{-webkit-tap-highlight-colo
     touch-action: manipulation;
   }
 }
+
+/* Motion.dev-powered site-wide motion system */
+.motion-reveal-pending { opacity:0; transform:translate3d(0,28px,0); filter:blur(3px); will-change:opacity,transform,filter; }
+.service-card,.industry-card,.article-card,.text-link,.header-cta,.desktop-nav a,.socials a,.footer a,.btn,.circle-arrow,.menu-toggle,.mobile-nav a { transition-timing-function:cubic-bezier(.22,1,.36,1); }
+.service-card,.industry-card,.article-card { transform:translateZ(0); backface-visibility:hidden; }
+.service-card .service-photo,.article-card .article-image img,.industry-card > img { will-change:transform; }
+.desktop-nav a,.footer a,.mobile-nav a { transition:color .25s ease,transform .3s ease; }
+.desktop-nav a:hover { transform:translateY(-2px); }
+.footer a:hover,.mobile-nav a:hover { transform:translateX(4px); }
+.header-cta,.btn,.socials a,.circle-arrow { transition:transform .3s ease,background-color .3s ease,color .3s ease,box-shadow .3s ease; }
+.header-cta:hover,.btn:hover,.socials a:hover { transform:translateY(-3px); }
+.hero-image { will-change:transform; }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } .motion-reveal-pending { opacity:1 !important; transform:none !important; filter:none !important; } }
