@@ -22,8 +22,7 @@
     "lucide-react": "^0.468.0",
     "yaml": "^2.8.1",
     "react-markdown": "^10.1.0",
-    "remark-gfm": "^4.0.1",
-    "three": "^0.180.0"
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {}
 }
