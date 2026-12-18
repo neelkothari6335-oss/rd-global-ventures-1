@@ -15,6 +15,7 @@ for (const [folder,route] of [['src/content/blog','/blog/'],['src/content/dholer
 }
 const dholeraIndex=JSON.parse(await readFile('src/content/dholera-times/articles.json','utf8'));
 for (const item of dholeraIndex) if (item.draft!==true) routes.push('/dholera-times/'+item.slug);
-const uniqueRoutes=[...new Set(routes)];
+const normaliseRoute=path=>path==='/'?'/':'/'+path.split('/').filter(Boolean).join('/')+'/';
+const uniqueRoutes=[...new Set(routes.map(normaliseRoute))];
 const urls=uniqueRoutes.map(path=>`  <url><loc>${base}${path==='/'?'/':path}</loc></url>`).join('\n');
 await writeFile('public/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
