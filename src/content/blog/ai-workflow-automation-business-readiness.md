@@ -4,8 +4,8 @@ date: "2026-12-14"
 excerpt: "How to identify suitable automation opportunities, assess risk and measure the operational value of AI-enabled workflows."
 category: "AI & Digital Transformation"
 author: "RD Global Ventures"
-cover: "/assets/blog-covers/making-brand-information-ai-readable.svg"
-cover_alt: "Editorial illustration representing AI-enabled business workflows"
+cover: "/assets/blog-covers/ai-workflow-governance.svg"
+cover_alt: "Editorial illustration representing AI-enabled business workflows and human oversight"
 tags: ["Artificial Intelligence","Workflow Automation","Digital Transformation","Business Operations"]
 ---
 

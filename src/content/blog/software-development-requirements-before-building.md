@@ -4,8 +4,8 @@ date: "2026-12-14"
 excerpt: "A practical checklist for scoping websites, business platforms, ERP and CRM systems before development begins."
 category: "Software & Technology Development"
 author: "RD Global Ventures"
-cover: "/assets/blog-covers/technical-seo-launch-checklist.svg"
-cover_alt: "Editorial illustration for software development planning"
+cover: "/assets/blog-covers/erp-crm-business-systems.svg"
+cover_alt: "Editorial illustration representing connected business software, ERP and CRM systems"
 tags: ["Software Development","ERP","CRM","Web Platforms","Technology"]
 ---
 
