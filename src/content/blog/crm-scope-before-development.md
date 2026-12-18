@@ -1,94 +1,115 @@
 ---
-title: "CRM scope before development"
+title: "CRM Scope Before Development: Requirements, Roles, Workflows and Integrations"
 date: "2026-11-30"
-excerpt: "A practical guide to crm scope before development for business owners and department heads, with planning steps, implementation checks and decision questions."
+excerpt: "A practical checklist for defining a custom CRM before development, including user roles, customer records, sales stages, automation, integrations, migration and acceptance testing."
 category: "Custom ERP & CRM"
 author: "RD Global Ventures"
 cover: "/assets/blog-covers/crm-scope-before-development.svg"
-cover_alt: "Original RD Global Ventures branded editorial cover for CRM scope before development"
-tags: ["Custom ERP & CRM", "Business Technology", "Business Growth"]
+cover_alt: "Editorial illustration representing CRM requirements, customer records and software development planning"
+tags: ["Custom CRM","CRM Development","Software Requirements","ERP Integration","Business Process Design"]
 featured: false
 ---
 
-# CRM scope before development
+# CRM Scope Before Development: Requirements, Roles, Workflows and Integrations
 
-CRM scope before development is an important consideration for business owners and department heads evaluating custom erp and crm systems. The right approach depends on organisational size, operating model, data maturity, customer expectations and applicable requirements. This guide offers a practical framework rather than a one-size-fits-all prescription.
+A custom CRM should be designed around the way a business actually manages customers, enquiries, sales and service—not around a long list of screens or features. Defining scope before development helps teams agree what the first release must do, what can wait and how success will be assessed.
 
-## Why this matters
+The goal of discovery is to convert business needs into testable requirements that developers, users and decision-makers can understand.
 
-Map shared definitions for customers, products, orders, inventory, approvals and service requests before configuration.
+## 1. Map the current customer lifecycle
 
-The first challenge is often not choosing a platform or supplier. It is agreeing on the problem, the people affected and the evidence that would show improvement. A focused discovery exercise can reveal whether the constraint is process design, unclear ownership, inconsistent information, technology limitations or several of these together.
+Document how an enquiry moves from its first contact through qualification, proposal, sale, delivery and after-sales support. Include every channel and hand-off: website forms, telephone, email, referrals, messaging platforms, sales representatives and service teams.
 
-## A practical approach
+For each step, record the person responsible, information required, decisions made, systems used and common exceptions. Identify duplicate entry, missing information, delays and workarounds.
 
-Use phased delivery, role-based access, migration rehearsals, acceptance tests and user training. Measure adoption and process outcomes.
+## 2. Define the core records and relationships
 
-### 1. Understand the current state
+Agree on what the system needs to store and how records relate. Typical entities may include:
 
-Document the journey from beginning to end. Include the people involved, systems used, information collected, hand-offs, approval points and common exceptions. Speak with staff who perform the work as well as managers who review it. Record what is verified and what remains an assumption.
+- Contacts and organisations.
+- Leads or enquiries.
+- Opportunities or sales cases.
+- Products, services or property records.
+- Quotations, orders or contracts.
+- Tasks, appointments and communications.
+- Support requests and service history.
+- Users, teams, branches and territories.
 
-### 2. Define a measurable objective
+Decide which fields are mandatory, which are optional, who owns each record and how duplicates are identified. Avoid collecting information without a clear business purpose.
 
-Choose indicators tied to the original problem. Depending on the use case, these may include completion time, error or rework rate, response time, data completeness, customer effort or cost to serve. Record a baseline before making changes and make sure the metric has an owner.
+## 3. Design roles, permissions and approvals
 
-### 3. Design around the real user
+List user roles and the actions each role may perform. For example, a sales representative may update assigned leads, a manager may view team pipelines and approve discounts, and an administrator may manage user access.
 
-Make the next action clear and keep the experience understandable. Explain what information is required, why it is needed and what happens after submission or approval. Provide an accessible alternative when a digital route is unavailable. Keep data collection proportionate to the purpose.
+Define record-level visibility, sensitive fields, approval thresholds, audit history and offboarding procedures. Access should follow job responsibilities and be reviewed when roles change.
 
-### 4. Pilot before scaling
+## 4. Specify workflows and business rules
 
-Test with representative users and realistic exceptions. Capture feedback, security concerns and operational dependencies. A controlled pilot can expose gaps before the approach becomes embedded across the organisation. Agree on exit criteria before expanding the scope.
+Write the rules in plain language before converting them into software logic. Define lead assignment, stage changes, follow-up reminders, approval paths, duplicate handling, lost reasons, escalation and closure.
 
-## Considerations for custom erp & crm
+For each automation, identify its trigger, required inputs, expected action, exception path and responsible owner. A rule should not silently change important records when required data is missing or contradictory.
 
-For business owners and department heads, practical planning should account for the specific workflows, skills and accountability structures already in place. Avoid treating a software feature as a substitute for process ownership. Confirm which team maintains information, who approves changes and how exceptions are resolved.
+## 5. Plan integrations and data ownership
 
-Where a decision involves regulated activity, sensitive personal data, financial commitments, property rights or clinical matters, seek review from appropriately qualified professionals. Confirm data access, security, retention and vendor terms before connecting business systems.
+List the systems the CRM may need to connect to: website forms, email, telephony, calendars, accounting, ERP, inventory, messaging or analytics. For each connection, confirm the available API or integration method, authentication, permissions, data direction, sync frequency and failure handling.
 
-## Implementation checklist
+Choose one authoritative source for each important record type. Decide how conflicts, duplicate contacts, deleted records, opt-outs and failed synchronisations are resolved. Verify vendor terms and costs before treating an integration as committed scope.
 
-- [ ] Name a business owner and day-to-day process owner.
-- [ ] Record the baseline and intended outcome.
-- [ ] Confirm data access, privacy, security and retention requirements.
-- [ ] Test ordinary cases, edge cases and failure scenarios.
-- [ ] Train affected users and publish a support route.
-- [ ] Schedule a post-launch review and keep a change log.
+## 6. Plan migration and data cleanup
 
-## Questions to ask before proceeding
+Inventory the current spreadsheets and systems. Identify duplicate, incomplete, outdated and inconsistent records. Define mapping rules, validation, ownership, retention and what should not be migrated.
 
-**What problem are we solving?** State it in operational terms and identify who experiences it.
+Run a test migration using a representative sample. Reconcile record counts and key fields, validate relationships and obtain business sign-off before moving production data. Keep a rollback and backup plan.
 
-**What evidence supports the proposed change?** Separate observed facts from estimates, assumptions and vendor claims.
+## 7. Define reports and acceptance criteria
 
-**Who is accountable after launch?** Assign ownership for data, process quality, access, support and ongoing review.
+Specify the questions managers need answered: new enquiries, response times, pipeline by stage, overdue actions, conversion definitions, sales by source and unresolved service requests.
 
-**How will we know whether it worked?** Compare the agreed baseline with actual results and include unintended effects.
+For each report, define the formula, filters, date range and source data. Avoid ambiguous metrics such as "active lead" unless the team agrees what it means.
 
-**What happens when the system or process fails?** Define a manual fallback, escalation path and recovery responsibility.
+Write acceptance criteria as observable tests. Examples include whether a user can create and assign an enquiry, whether unauthorised users are blocked from restricted records, whether a duplicate is flagged and whether a failed integration creates an actionable alert.
+
+## 8. Deliver in phases
+
+A sensible first release often focuses on core records, user roles, pipeline stages, tasks, essential reports and one or two high-value integrations. Add advanced automation, forecasting and complex multi-branch rules after users have tested the foundation.
+
+Include training, support ownership, documentation, monitoring and a change-request process in the project plan. Software is not complete simply because the code has been deployed.
+
+## CRM discovery checklist
+
+- Map the customer lifecycle and current pain points.
+- Define records, fields and relationships.
+- Agree user roles, permissions and approvals.
+- Document workflow rules and exceptions.
+- Confirm integrations and data ownership.
+- Clean and test-migrate existing data.
+- Define reports and measurable acceptance criteria.
+- Plan phased delivery, training and post-launch support.
 
 ## Frequently asked questions
 
-### Is there one solution that fits every organisation?
+### Should a business build a custom CRM or configure an existing platform?
 
-No. Requirements differ by sector, size, geography, risk, existing systems and operating maturity. Discovery should precede product selection.
+Compare process fit, total cost, integrations, security, maintainability, user adoption and future change needs. Custom development may be justified when critical workflows cannot be handled well by existing tools, but it also creates ongoing ownership and maintenance responsibilities.
 
-### How quickly should a business expect results?
+### What is the most important CRM requirement?
 
-Timelines depend on scope, data readiness, approvals, integrations and user adoption. Set realistic milestones after discovery rather than relying on generic delivery promises.
+There is no universal feature. The most important requirement is the workflow that addresses the business's primary operational problem, with clear ownership and measurable acceptance criteria.
 
-### Can technology guarantee more leads, revenue or search rankings?
+### How should CRM development be priced?
 
-No. Technology and marketing can support better processes and visibility, but outcomes depend on the offer, market, execution, competition and customer response. Measure actual results and avoid guarantees.
+A credible estimate requires defined scope, complexity, integrations, data migration, security needs, testing and support expectations. Treat early estimates as provisional until discovery clarifies assumptions.
 
-### What is a sensible first step?
+### Can CRM automation replace sales staff?
 
-Choose one clearly defined business problem, document the current process and agree on a measurable objective. A focused assessment is usually more useful than starting with a large feature list.
+No. Automation can support reminders, routing and reporting, but customer relationships, judgement, negotiation and exception handling still require accountable people.
+
+### When should a business add advanced AI features?
+
+After the core records, permissions and workflows are reliable. AI features should have a defined use case, approved data access, evaluation criteria, human review and a fallback.
 
 ## How RD Global Ventures can help
 
-RD Global Ventures works across business technology, software and digital products, AI-enabled automation, ERP and CRM, digital marketing, brand building and business advisory. The appropriate scope depends on your requirements and is confirmed through a discovery conversation.
+RD Global Ventures supports custom software development, CRM and ERP planning, business automation and digital transformation. Explore [Software & Technology Development](/services/software-technology-development), [AI & Digital Transformation](/services/ai-digital-transformation), or [contact RD Global Ventures](/contact) to discuss a CRM requirement.
 
-Explore [our services](/services), review [industry perspectives](/industries), or [contact RD Global Ventures](/contact) to discuss a specific requirement.
-
-*Editorial note: This article is general business information, not legal, financial, medical, investment or regulatory advice. Verify current requirements and obtain independent professional guidance where appropriate.*
+*This article is general business information, not a fixed technical specification or project quotation. Final scope depends on discovery, architecture, integrations, security and acceptance requirements.*
