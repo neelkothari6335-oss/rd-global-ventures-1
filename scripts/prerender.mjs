@@ -95,7 +95,7 @@ try {
         '@type': 'ListItem',
         position: index + 2,
         name: part.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '),
-        item: SITE_URL + '/' + parts.slice(0, index + 1).join('/')
+        item: SITE_URL + '/' + parts.slice(0, index + 1).join('/') + '/'
       })))
     ];
     const graph = [{
