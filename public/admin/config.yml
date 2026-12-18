@@ -2,7 +2,7 @@ backend:
   name: github
   repo: neelkothari6335-oss/rd-global-ventures-1
   branch: main
-  base_url: https://YOUR-OAUTH-PROXY-DOMAIN
+  base_url: https://rdglobalventures-cms-auth.neelkothari6335.workers.dev
   auth_endpoint: auth
 media_folder: public/uploads
 public_folder: /uploads
