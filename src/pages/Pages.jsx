@@ -240,7 +240,8 @@ function Detail({item,kind}){
     const canonical=document.querySelector('link[rel=canonical]');
     if(canonical){
       const pathname=window.location.pathname;
-      canonical.href='https://www.rdglobalventures.com'+(pathname==='/'?'/':pathname.replace(/\\/+$/,'')+'/');
+      const canonicalPath=pathname==='/'?'/':(pathname.endsWith('/')?pathname:pathname+'/');
+      canonical.href='https://www.rdglobalventures.com'+canonicalPath;
     }
   },[item,kind]);
   if(!item)return <PageHero eyebrow="NOT FOUND" title="This story isn't here." desc="It may have moved or been unpublished."/>;
@@ -261,20 +262,22 @@ function Detail({item,kind}){
   }
   const relatedRoute=isBlog?'/blog':'/dholera-times';
   return <>
-    <PageHero eyebrow={`${kind} · ${item.category||'UPDATE'}`} title={item.title} desc={item.excerpt} image={item.cover?assetPath(item.cover):undefined} watermark={isBlog}/>
+    <PageHero eyebrow={kind+" · "+(item.category||"UPDATE")} title={item.title} desc={item.excerpt} image={item.cover?assetPath(item.cover):undefined} watermark={isBlog}/>
     <article className="prose-wrap">
       <div className="article-meta"><span><CalendarDays size={14}/> {item.date}</span><span>By {item.author||'RD Global Ventures'}</span></div>
       <div className="prose"><ReactMarkdown remarkPlugins={[remarkGfm]} components={{
         img:({src,alt,...props})=><img {...props} src={assetPath(src)} alt={alt?.trim()||"Editorial image accompanying this article"} loading="lazy"/>,
-        a:({href,children,...props})=><a {...props} href={assetPath(href)} target={/^https?:\\/\\//i.test(href||'')?'_blank':undefined} rel="noopener noreferrer">{children}</a>
+        a:({href,children,...props})=><a {...props} href={assetPath(href)} target={href&&(href.startsWith('http://')||href.startsWith('https://'))?'_blank':undefined} rel="noopener noreferrer">{children}</a>
       }}>{item.body}</ReactMarkdown></div>
       {item.source_url&&<p className="source-credit">Source: <a href={item.source_url} target="_blank" rel="noopener noreferrer">{item.source_name||item.source_url}</a></p>}
       {item.media?.length>0&&<div className="media-attachments"><h3>Related media</h3>{item.media.map((m,i)=>{
         const url=m.url||m.external_url||'';
         const label=m.label||url;
         const clean=url.split('?')[0].toLowerCase();
-        if(/\\.(png|jpe?g|webp|gif|avif)$/.test(clean))return <figure key={i}><img src={assetPath(url)} loading="lazy" alt={label}/><figcaption>{label}</figcaption></figure>;
-        if(/\\.(mp4|webm|ogg|mov)$/.test(clean))return <div key={i} className="media-video"><video controls preload="metadata" src={assetPath(url)}/><span>{label}</span></div>;
+        const isImage=['.png','.jpg','.jpeg','.webp','.gif','.avif'].some(ext=>clean.endsWith(ext));
+        const isVideo=['.mp4','.webm','.ogg','.mov'].some(ext=>clean.endsWith(ext));
+        if(isImage)return <figure key={i}><img src={assetPath(url)} loading="lazy" alt={label}/><figcaption>{label}</figcaption></figure>;
+        if(isVideo)return <div key={i} className="media-video"><video controls preload="metadata" src={assetPath(url)}/><span>{label}</span></div>;
         return <a key={i} href={assetPath(url)} target="_blank" rel="noreferrer"><FileText/>{label}<ExternalLink/></a>;
       })}</div>}
     </article>

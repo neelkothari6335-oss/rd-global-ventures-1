@@ -9,11 +9,11 @@ const normaliseRoute = (value) => value === '/' ? '/' : '/' + value.split('/').f
 function addRoute(route, lastmod) {
   const path = normaliseRoute(route);
   const previous = entries.get(path);
-  const date = /^\\d{4}-\\d{2}-\\d{2}$/.test(String(lastmod || '')) ? lastmod : '';
+  const date = typeof lastmod === 'string' && lastmod.length === 10 && lastmod[4] === '-' && lastmod[7] === '-' ? lastmod : '';
   entries.set(path, date && (!previous || date > previous) ? date : (previous || date));
 }
 
-const staticRoutes = [...app.matchAll(/<Route\\s+path="([^"]+)"/g)]
+const staticRoutes = [...app.matchAll(/<Route\s+path="([^"]+)"/g)]
   .map(([, route]) => route)
   .filter(route => !route.includes(':') && !route.includes('*'));
 for (const route of staticRoutes) addRoute(route);
@@ -22,10 +22,11 @@ for (const [folder, route] of [['src/content/blog', '/blog/'], ['src/content/dho
   for (const file of await readdir(folder)) {
     if (!file.endsWith('.md')) continue;
     const raw = await readFile(`${folder}/${file}`, 'utf8');
-    const match = raw.match(/^---\\s*\\n([\\s\\S]*?)\\n---/);
-    const data = match ? parse(match[1]) || {} : {};
+    const start = raw.indexOf('---');
+    const end = raw.indexOf('\n---', start + 3);
+    const data = start === 0 && end > 0 ? parse(raw.slice(start + 3, end)) || {} : {};
     if (data.draft === true) continue;
-    addRoute(route + file.replace(/\\.md$/, ''), data.date);
+    addRoute(route + file.slice(0, -3), data.date);
   }
 }
 
@@ -36,8 +37,8 @@ for (const item of dholeraIndex) {
 
 const urls = [...entries.entries()].map(([route, lastmod]) => {
   const loc = base + route;
-  return `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
-}).join('\\n');
+  return '  <url><loc>' + loc + '</loc>' + (lastmod ? '<lastmod>' + lastmod + '</lastmod>' : '') + '</url>';
+}).join('\n');
 
-await writeFile('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n${urls}\\n</urlset>\\n`);
-console.log(`Generated sitemap with ${entries.size} canonical URLs.`);
+await writeFile('public/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '\n</urlset>\n');
+console.log('Generated sitemap with ' + entries.size + ' canonical URLs.');

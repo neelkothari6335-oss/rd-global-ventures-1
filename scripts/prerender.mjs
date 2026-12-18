@@ -80,10 +80,10 @@ try {
 
     const canonical = `${SITE_URL}${url === '/' ? '/' : (url.endsWith('/') ? url : url + '/')}`;
     const pageTitle = article?.seo_title || title;
-    const rawDescription = article?.meta_description || description;
-    const pageDescription = String(rawDescription).replace(/\\s+/g, ' ').trim().length > 160
-      ? String(rawDescription).replace(/\\s+/g, ' ').trim().slice(0, 157).replace(/\\s+\\S*$/, '') + '…'
-      : String(rawDescription).replace(/\\s+/g, ' ').trim();
+    const rawDescription = String(article?.meta_description || description).trim();
+    const pageDescription = rawDescription.length > 160
+      ? rawDescription.slice(0, 157).trimEnd() + '…'
+      : rawDescription;
 
     const ogImage = article?.cover?.startsWith('http')
       ? article.cover
@@ -290,7 +290,7 @@ try {
         url: canonical,
         mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
         articleSection: article.category,
-        wordCount: article.body ? article.body.trim().split(/\\s+/).length : undefined,
+        wordCount: article.body ? article.body.trim().split(' ').length : undefined,
         citation: article.source_url || undefined,
         inLanguage: 'en'
       });

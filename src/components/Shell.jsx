@@ -330,7 +330,8 @@ export function Layout({children}){
       canonical.rel='canonical';
       document.head.appendChild(canonical);
     }
-    canonical.href='https://www.rdglobalventures.com'+(loc.pathname==='/'?'/':loc.pathname.replace(/\\/+$/,'')+'/');
+    const canonicalPath=loc.pathname==='/'?'/':(loc.pathname.endsWith('/')?loc.pathname:loc.pathname+'/');
+    canonical.href='https://www.rdglobalventures.com'+canonicalPath;
   },[loc.pathname]);
 
   return <>
