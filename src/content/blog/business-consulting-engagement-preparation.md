@@ -4,8 +4,8 @@ date: "2026-12-14"
 excerpt: "What business owners can prepare to make an advisory engagement focused, practical and measurable."
 category: "Business Advisory & Consultancy"
 author: "RD Global Ventures"
-cover: "/assets/blog-covers/editorial-default.svg"
-cover_alt: "Editorial illustration for business consulting preparation"
+cover: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=85"
+cover_alt: "Business professionals collaborating during a consulting discussion"
 tags: ["Business Consulting","Business Advisory","Strategy","SME"]
 ---
 

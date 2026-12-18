@@ -4,8 +4,8 @@ date: "2026-12-14"
 excerpt: "A business-first framework for connecting brand positioning, content, digital channels and qualified enquiries."
 category: "Digital Marketing & Brand Management"
 author: "RD Global Ventures"
-cover: "/assets/blog-covers/editorial-default.svg"
-cover_alt: "Editorial illustration for digital marketing strategy and brand management"
+cover: "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1600&q=85"
+cover_alt: "Digital marketing team planning a campaign together"
 tags: ["Digital Marketing","Brand Strategy","Lead Generation","India","UAE"]
 ---
 

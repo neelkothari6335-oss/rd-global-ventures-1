@@ -4,8 +4,8 @@ date: "2026-12-14"
 excerpt: "A decision framework for business owners evaluating growth opportunities, operating constraints and market expansion."
 category: "Business Advisory & Consultancy"
 author: "RD Global Ventures"
-cover: "/assets/blog-covers/editorial-default.svg"
-cover_alt: "Editorial illustration for business strategy and advisory"
+cover: "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1600&q=85"
+cover_alt: "Business team reviewing priorities and planning growth initiatives"
 tags: ["Business Advisory","Business Strategy","Market Expansion","SME Growth"]
 ---
 

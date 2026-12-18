@@ -4,8 +4,8 @@ date: "2026-12-14"
 excerpt: "How clear accountability, documented processes and useful management reporting help growing organisations coordinate work."
 category: "Corporate Management Consultancy"
 author: "RD Global Ventures"
-cover: "/assets/blog-covers/editorial-default.svg"
-cover_alt: "Editorial illustration for corporate management and operations"
+cover: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=85"
+cover_alt: "Management team reviewing operational reports and business processes"
 tags: ["Corporate Management","Management Systems","MIS","HR Operations","Business Processes"]
 ---
 

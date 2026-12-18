@@ -4,8 +4,8 @@ date: "2026-12-14"
 excerpt: "Build a focused management dashboard with trusted definitions, accountable data owners and actionable reporting."
 category: "Corporate Management Consultancy"
 author: "RD Global Ventures"
-cover: "/assets/blog-covers/editorial-default.svg"
-cover_alt: "Editorial illustration for management information dashboard design"
+cover: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=85"
+cover_alt: "Business intelligence dashboard with charts and performance metrics"
 tags: ["MIS","Management Dashboard","Business Reporting","Corporate Management"]
 ---
 

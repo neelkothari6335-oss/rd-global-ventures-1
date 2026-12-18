@@ -4,8 +4,8 @@ date: "2026-12-14"
 excerpt: "Choose meaningful digital marketing measures across awareness, engagement, enquiries and business outcomes."
 category: "Digital Marketing & Brand Management"
 author: "RD Global Ventures"
-cover: "/assets/blog-covers/editorial-default.svg"
-cover_alt: "Editorial illustration for digital marketing measurement"
+cover: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=85"
+cover_alt: "Marketing performance metrics and analytics displayed on a laptop"
 tags: ["Digital Marketing KPIs","Marketing Analytics","Lead Generation","Business Growth"]
 ---
 
