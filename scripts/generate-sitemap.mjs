@@ -1,21 +1,43 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { parse } from 'yaml';
-const base='https://www.rdglobalventures.com';
-const app=await readFile('src/App.jsx','utf8');
-const routes=[...app.matchAll(/<Route\s+path="([^"]+)"/g)].map(([,path])=>path).filter(path=>!path.includes(':')&&!path.includes('*'));
-for (const [folder,route] of [['src/content/blog','/blog/'],['src/content/dholera-times','/dholera-times/']]) {
+
+const base = 'https://www.rdglobalventures.com';
+const app = await readFile('src/App.jsx', 'utf8');
+const entries = new Map();
+const normaliseRoute = (value) => value === '/' ? '/' : '/' + value.split('/').filter(Boolean).join('/') + '/';
+
+function addRoute(route, lastmod) {
+  const path = normaliseRoute(route);
+  const previous = entries.get(path);
+  const date = /^\\d{4}-\\d{2}-\\d{2}$/.test(String(lastmod || '')) ? lastmod : '';
+  entries.set(path, date && (!previous || date > previous) ? date : (previous || date));
+}
+
+const staticRoutes = [...app.matchAll(/<Route\\s+path="([^"]+)"/g)]
+  .map(([, route]) => route)
+  .filter(route => !route.includes(':') && !route.includes('*'));
+for (const route of staticRoutes) addRoute(route);
+
+for (const [folder, route] of [['src/content/blog', '/blog/'], ['src/content/dholera-times', '/dholera-times/']]) {
   for (const file of await readdir(folder)) {
     if (!file.endsWith('.md')) continue;
-    const raw=await readFile(`${folder}/${file}`,'utf8');
-    const match=raw.match(/^---\s*\n([\s\S]*?)\n---/);
-    const data=match?parse(match[1])||{}:{};
-    if (data.draft===true) continue;
-    routes.push(route+file.replace(/\.md$/,''));
+    const raw = await readFile(`${folder}/${file}`, 'utf8');
+    const match = raw.match(/^---\\s*\\n([\\s\\S]*?)\\n---/);
+    const data = match ? parse(match[1]) || {} : {};
+    if (data.draft === true) continue;
+    addRoute(route + file.replace(/\\.md$/, ''), data.date);
   }
 }
-const dholeraIndex=JSON.parse(await readFile('src/content/dholera-times/articles.json','utf8'));
-for (const item of dholeraIndex) if (item.draft!==true) routes.push('/dholera-times/'+item.slug);
-const normaliseRoute=path=>path==='/'?'/':'/'+path.split('/').filter(Boolean).join('/')+'/';
-const uniqueRoutes=[...new Set(routes.map(normaliseRoute))];
-const urls=uniqueRoutes.map(path=>`  <url><loc>${base}${path==='/'?'/':path}</loc></url>`).join('\n');
-await writeFile('public/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+
+const dholeraIndex = JSON.parse(await readFile('src/content/dholera-times/articles.json', 'utf8'));
+for (const item of dholeraIndex) {
+  if (item.draft !== true && item.slug) addRoute('/dholera-times/' + item.slug, item.date);
+}
+
+const urls = [...entries.entries()].map(([route, lastmod]) => {
+  const loc = base + route;
+  return `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
+}).join('\\n');
+
+await writeFile('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n${urls}\\n</urlset>\\n`);
+console.log(`Generated sitemap with ${entries.size} canonical URLs.`);

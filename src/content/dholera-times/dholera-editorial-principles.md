@@ -7,7 +7,8 @@ author: "RD Global Ventures"
 cover: "/assets/dholera-banner.jpg"
 tags: [Dholera SIR, Gujarat, Infrastructure]
 media: []
-featured: true
+featured: false
+draft: true
 ---
 
 Dholera Special Investment Region is a long-term industrial and urban development initiative in Gujarat. Its progress is best understood by looking at individual infrastructure packages, industrial projects, official notifications and project milestones rather than relying on broad promotional claims.

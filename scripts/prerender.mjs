@@ -80,7 +80,10 @@ try {
 
     const canonical = `${SITE_URL}${url === '/' ? '/' : (url.endsWith('/') ? url : url + '/')}`;
     const pageTitle = article?.seo_title || title;
-    const pageDescription = article?.meta_description || description;
+    const rawDescription = article?.meta_description || description;
+    const pageDescription = String(rawDescription).replace(/\\s+/g, ' ').trim().length > 160
+      ? String(rawDescription).replace(/\\s+/g, ' ').trim().slice(0, 157).replace(/\\s+\\S*$/, '') + '…'
+      : String(rawDescription).replace(/\\s+/g, ' ').trim();
 
     const ogImage = article?.cover?.startsWith('http')
       ? article.cover
@@ -257,46 +260,43 @@ try {
       });
     }
 
-    schema = graph.map(item => `<script type="application/ld+json">${JSON.stringify(item).replaceAll('<', '\\u003c')}</script>`).join('');
-
-
     if (url === '/faqs') {
-      schema = `<script type="application/ld+json">${JSON.stringify({
+      graph.push({
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
         mainEntity: faq.map(([q, a]) => ({
           '@type': 'Question',
           name: q,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: a
-          }
+          acceptedAnswer: { '@type': 'Answer', text: a }
         }))
-      })}</script>`;
+      });
     }
 
     if (article) {
-      schema = `<script type="application/ld+json">${JSON.stringify({
+      graph.push({
         '@context': 'https://schema.org',
         '@type': url.startsWith('/dholera-times/') ? 'NewsArticle' : 'BlogPosting',
         headline: article.title,
         description: article.excerpt,
         datePublished: article.date,
-        author: {
-          '@type': 'Organization',
-          name: article.author || SITE_NAME
-        },
+        dateModified: article.date,
+        author: { '@type': 'Organization', name: article.author || SITE_NAME },
         publisher: {
           '@type': 'Organization',
-          name: SITE_NAME
+          name: SITE_NAME,
+          logo: { '@type': 'ImageObject', url: `${SITE_URL}/assets/rdgv-logo-horizontal.png` }
         },
         image: [ogImage],
-        mainEntityOfPage: canonical,
-        dateModified: article.date,
+        url: canonical,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
         articleSection: article.category,
-        citation: article.source_url || undefined
-      })}</script>`;
+        wordCount: article.body ? article.body.trim().split(/\\s+/).length : undefined,
+        citation: article.source_url || undefined,
+        inLanguage: 'en'
+      });
     }
+
+    schema = graph.map(item => `<script type="application/ld+json">${JSON.stringify(item).replaceAll('<', '\\u003c')}</script>`).join('');
 
     let output = template
       .replace('<div id="root"></div>', `<div id="root">${html}</div>`)

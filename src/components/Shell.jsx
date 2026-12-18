@@ -87,13 +87,14 @@ export function Footer(){
         <h4>Connect</h4>
         <a href="mailto:contact@rdglobalventures.com">contact@rdglobalventures.com</a>
         <a href="tel:+919998817831">+91 99988 17831</a>
+        <a href="https://www.rdglobalventures.com">www.rdglobalventures.com</a>
         <Link to="/contact">Contact our team <MoveUpRight size={14}/></Link>
       </div>
     </div>
     <div className="footer-bottom">
       <span>© {new Date().getFullYear()} RD Global Ventures. All rights reserved.</span>
       <span>India · UAE · Global clientele</span>
-      <span><Link to="/privacy">Privacy</Link> · <Link to="/terms">Terms</Link></span>
+      <span><Link to="/privacy">Privacy</Link> · <Link to="/terms">Terms</Link> · <Link to="/disclaimer">Disclaimer</Link> · <Link to="/cookie-policy">Cookie policy</Link></span>
     </div>
   </footer>;
 }
@@ -255,7 +256,7 @@ const aeoPageAnswers = {
     intro: 'RD Global Ventures publishes career and internship opportunities on its careers page. Applicants should review each opening and its stated terms before applying.',
     items: [
       ['How can I apply for an opportunity at RD Global Ventures?', 'Review the current openings on the Careers page and follow the application instructions shown there. The page explains that applications are prepared through the applicant’s email application.'],
-      ['Are internships a guarantee of employment?', 'No. An internship or experience opportunity does not guarantee a job or placement. Applicants should review the duration, compensation status, responsibilities and certificate terms before accepting.']
+      ['Are internships a guarantee of employment?', 'The current internships are fully remote, two-month unpaid opportunities. Participants can receive a completion certificate and practical collaborative experience after fulfilling agreed responsibilities. They do not guarantee employment or placement.']
     ]
   }
 };
@@ -329,7 +330,7 @@ export function Layout({children}){
       canonical.rel='canonical';
       document.head.appendChild(canonical);
     }
-    canonical.href='https://www.rdglobalventures.com'+(loc.pathname==='/'?'/':loc.pathname);
+    canonical.href='https://www.rdglobalventures.com'+(loc.pathname==='/'?'/':loc.pathname.replace(/\\/+$/,'')+'/');
   },[loc.pathname]);
 
   return <>
