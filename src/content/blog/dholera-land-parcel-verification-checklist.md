@@ -1,55 +1,62 @@
 ---
 title: "Dholera SIR Land Enquiry: A Parcel-Level Verification Checklist"
 date: "2026-12-14"
-excerpt: "A cautious checklist for verifying the exact land parcel, records, permitted use, access and infrastructure before a Dholera SIR transaction."
+excerpt: "A practical, parcel-specific checklist for checking land identity, title, planning controls, access and infrastructure claims before a Dholera SIR transaction."
 category: "Real Estate & Investment Advisory"
 author: "RD Global Ventures"
-cover: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=1600&q=85"
-cover_alt: "Photograph of an open land parcel viewed from above for site selection and verification"
+cover: "/assets/dholera-banner.jpg"
+cover_alt: "Dholera Special Investment Region landscape used to introduce parcel-level property due diligence"
 tags: ["Dholera SIR","Land Due Diligence","Property Verification","Real Estate Advisory"]
 ---
 
 # Dholera SIR Land Enquiry: A Parcel-Level Verification Checklist
 
-A Dholera SIR-related property enquiry should be assessed at the level of the exact parcel. A location's development narrative does not establish the title, permitted use, access or readiness of an individual plot. Buyers should independently verify records before making a payment or commitment.
+A Dholera SIR property enquiry should begin with the exact parcel, not a brochure or a broad location claim. A development-region label does not establish ownership, permitted land use, access, approval status or readiness of a particular plot. Buyers should verify the specific property independently before paying a token amount or signing an agreement.
 
-## Confirm the exact parcel identity
+## 1. Identify the exact land parcel
 
-Obtain the survey number or other official parcel identifier, village, area, boundaries and a reliable map. Check that the documents, site plan and physical location all refer to the same land. Resolve discrepancies before proceeding.
+Collect the village name, survey or block number, total area, four boundaries, current map and the seller's stated ownership details. Confirm that every document refers to the same parcel. If a site plan, revenue record and physical location do not match, pause the transaction until the discrepancy is resolved by qualified professionals.
 
-## Verify title and transfer history
+## 2. Review title and revenue records
 
-Ask an independent lawyer experienced in local land matters to review the chain of title, ownership records, encumbrances, mortgages, disputes, possession and transfer restrictions. Verify records through appropriate official sources and do not rely solely on a seller's summary.
+Ask an independent property lawyer to examine the chain of title, mutation entries, ownership and possession records, encumbrances, mortgages, pending disputes, acquisition notices and restrictions on transfer. Verify relevant records through the appropriate government offices and official portals. A seller-provided extract or broker's assurance is not a substitute for legal due diligence.
 
-## Check land use and planning controls
+## 3. Confirm zoning, land use and permissions
 
-Confirm the current land-use classification, applicable planning provisions, conversion status, development permissions and any restrictions for the intended activity. Do not assume that all land in or around a development region has the same permitted use.
+Establish the current land-use classification and the planning controls that apply to the parcel. Check whether non-agricultural conversion, layout approval, building permission or other permissions are required for the intended use. Do not assume that land in the wider Dholera region is automatically suitable for industrial, commercial, residential or any other specific purpose.
 
-## Validate access and physical conditions
+## 4. Check access and site conditions
 
-Inspect the site and verify legal access, approach roads, boundaries, drainage, utilities and surrounding land use. Where necessary, use a qualified surveyor or technical professional to check measurements and site conditions.
+Inspect the property with a qualified surveyor or technical professional where appropriate. Verify legal approach access, boundary demarcation, levels, drainage, flood-related considerations, utilities and adjoining land use. A road visible on a marketing map does not by itself establish legal access to the parcel.
 
-## Separate operational infrastructure from future plans
+## 5. Verify infrastructure claims at source
 
-For each claimed road, utility, industrial facility or public project, identify the responsible authority and check the latest official status. Distinguish completed and operational infrastructure from work in progress, proposals or announcements. Do not rely on promotional timelines as guarantees.
+For every claimed road, utility, industrial facility or public project, identify the responsible authority and check its latest official status. Distinguish operational assets from work in progress, tendering, proposals and announcements. Record the source and date of each verification. Do not treat promotional timelines as guaranteed completion dates.
 
-## Calculate the full transaction exposure
+## 6. Understand the complete cost and risk
 
-Include price, stamp duty, registration, professional fees, taxes, development charges, financing, holding costs and any contractual obligations. Consider what happens if approvals, infrastructure or resale take longer than expected.
+Calculate the purchase price alongside stamp duty, registration, taxes, legal and survey fees, conversion or development charges, financing, maintenance and holding costs. Review payment milestones, refund terms, possession conditions, representations and dispute-resolution clauses with an independent lawyer. Model delays and downside scenarios rather than assuming appreciation or quick resale.
 
-## Common questions
+## 7. Keep a written due-diligence file
 
-### Does a Dholera SIR location label confirm approval?
-No. A regional label does not prove parcel title, zoning, conversion, development approval or eligibility for a particular use.
+Maintain copies of the parcel map, official record extracts, legal opinion, survey report, permission documents, site photographs, authority correspondence and the seller's written representations. Note which items are verified, pending or contradicted. Do not proceed while a material issue remains unresolved.
 
-### Can a site visit replace document verification?
-No. Physical inspection and legal-document review answer different questions. Both may be necessary.
+## Frequently asked questions
 
-### Should a buyer rely on promised future infrastructure?
-Future projects involve uncertainty. Verify current status from official sources and assess the property without assuming a particular completion date or value increase.
+### Does a Dholera SIR location label prove that a plot is approved?
+No. It does not establish title, zoning, conversion, layout approval, building permission or eligibility for a particular use. These must be checked for the exact parcel.
+
+### Can a site visit replace legal verification?
+No. A visit helps assess physical conditions, while document review addresses ownership, rights and permissions. Both may be necessary.
+
+### Should buyers rely on future infrastructure announcements?
+No. Check current status through the responsible authority and assess the transaction without assuming a completion date, increase in value or investment return.
+
+### What should be checked before paying a booking amount?
+At minimum, identify the exact parcel and seller, obtain the relevant title and planning documents, understand refund and payment terms, and have independent professionals review material risks before committing funds.
 
 ## How RD Global Ventures can help
 
-RD Global Ventures supports property enquiry preparation and information coordination for real estate questions, including Dholera SIR. Explore [Real Estate & Investment Advisory](/services/real-estate-investment-advisory), review the [Dholera SIR information page](/dholera-sir), or [contact the team](/contact).
+RD Global Ventures supports property enquiry preparation and information coordination for real estate questions, including Dholera SIR. Explore [Real Estate & Investment Advisory](/services/real-estate-investment-advisory), read the [Dholera SIR overview](/dholera-sir), or [contact the team](/contact).
 
-*This article is general information, not legal, valuation, tax or investment advice. Obtain independent professional verification of the exact parcel and transaction.*
+*This article is general information, not legal, valuation, tax or investment advice. Verify the exact parcel and transaction with independent, appropriately qualified professionals.*
