@@ -1,8 +1,10 @@
 ---
-title: "Marketing Measurement Plan: Campaign KPIs, Tracking and Reporting"
+title: "Marketing Measurement Plan: Campaign KPIs | RD Global Ventures"
 date: "2026-11-30"
 updated: "2026-12-23"
 excerpt: "Build a practical marketing measurement plan: define objectives, select campaign KPIs, track qualified enquiries and turn reporting into decisions."
+seo_title: "Marketing Measurement Plan: Campaign KPIs | RD Global Ventures"
+meta_description: "Build a marketing measurement plan with clear campaign KPIs, UTM tracking, qualified-lead definitions and reporting that links activity to business outcomes."
 category: "Digital Marketing & Brand Management"
 author: "RD Global Ventures"
 cover: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=85"
