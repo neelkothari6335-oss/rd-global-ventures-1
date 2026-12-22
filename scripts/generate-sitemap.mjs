@@ -26,13 +26,13 @@ for (const [folder, route] of [['src/content/blog', '/blog/'], ['src/content/dho
     const end = raw.indexOf('\n---', start + 3);
     const data = start === 0 && end > 0 ? parse(raw.slice(start + 3, end)) || {} : {};
     if (data.draft === true) continue;
-    addRoute(route + file.slice(0, -3), data.date);
+    addRoute(route + file.slice(0, -3), data.updated || data.date);
   }
 }
 
 const dholeraIndex = JSON.parse(await readFile('src/content/dholera-times/articles.json', 'utf8'));
 for (const item of dholeraIndex) {
-  if (item.draft !== true && item.slug) addRoute('/dholera-times/' + item.slug, item.date);
+  if (item.draft !== true && item.slug) addRoute('/dholera-times/' + item.slug, item.updated || item.date);
 }
 
 const urls = [...entries.entries()].map(([route, lastmod]) => {
