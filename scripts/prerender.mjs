@@ -20,7 +20,7 @@ try {
   const template = await readFile('dist/index.html', 'utf8');
 
   const pages = [
-    ['/', 'RD Global Ventures | Digital Growth, AI & Business Advisory', 'Ahmedabad-based RD Global Ventures supports business growth through digital marketing, SEO, AEO, GEO, AI automation, software development and business advisory across India and the UAE.'],
+    ['/', 'RD Global Ventures | Digital Growth, AI & Business Advisory', 'Ahmedabad-based RD Global Ventures helps businesses with digital marketing, SEO, AEO, GEO, AI automation and business advisory across India and the UAE.'],
     ['/about', 'About RD Global Ventures | Business Transformation', 'Learn about RD Global Ventures and its integrated business, digital and advisory approach.'],
     ['/services', 'Business, Digital & Technology Services | RD Global Ventures', 'Explore digital marketing, SEO, AEO, GEO, AI, software development, business consultancy and real estate advisory services.'],
     ['/services/seo-aeo-geo', 'SEO, AEO & GEO Services in Ahmedabad | RD Global Ventures', 'SEO, Answer Engine Optimisation and Generative Engine Optimisation services from Ahmedabad for businesses targeting customers across India and the UAE.'],
