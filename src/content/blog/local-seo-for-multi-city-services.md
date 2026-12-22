@@ -1,8 +1,10 @@
 ---
-title: "Multi-City SEO: A Practical Local Search Strategy for Service Businesses"
+title: "Multi-City SEO Strategy | RD Global Ventures"
 date: "2026-11-30"
 updated: "2026-12-23"
 excerpt: "Learn how service businesses can build local search visibility across multiple cities with accurate business profiles, genuinely useful location pages and consistent local information."
+seo_title: "Multi-City SEO Strategy | RD Global Ventures"
+meta_description: "Plan multi-city SEO with accurate service areas, useful location pages, consistent business details and local search measurement—without fake addresses."
 category: "SEO, AEO & GEO"
 author: "RD Global Ventures"
 cover: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85"
