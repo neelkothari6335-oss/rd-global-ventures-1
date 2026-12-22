@@ -20,16 +20,16 @@ try {
   const template = await readFile('dist/index.html', 'utf8');
 
   const pages = [
-    ['/', 'RD Global Ventures | Strategy, Innovation & Growth', 'Business transformation, digital growth, technology and advisory capabilities.'],
+    ['/', 'RD Global Ventures | Digital Growth, AI & Business Advisory', 'Ahmedabad-based RD Global Ventures supports business growth through digital marketing, SEO, AEO, GEO, AI automation, software development and business advisory across India and the UAE.'],
     ['/about', 'About RD Global Ventures | Business Transformation', 'Learn about RD Global Ventures and its integrated business, digital and advisory approach.'],
     ['/services', 'Business, Digital & Technology Services | RD Global Ventures', 'Explore digital marketing, SEO, AEO, GEO, AI, software development, business consultancy and real estate advisory services.'],
-    ['/services/seo-aeo-geo', 'SEO, AEO & GEO Services | RD Global Ventures', 'Improve your website foundations, answer-focused content and brand clarity for search engines and AI discovery experiences.'],
+    ['/services/seo-aeo-geo', 'SEO, AEO & GEO Services in Ahmedabad | RD Global Ventures', 'SEO, Answer Engine Optimisation and Generative Engine Optimisation services from Ahmedabad for businesses targeting customers across India and the UAE.'],
     ['/services/digital-marketing-brand-management', 'Digital Marketing & Brand Management | RD Global Ventures', 'Brand positioning, digital channels, content planning and measurable lead-generation journeys.'],
-    ['/services/ai-digital-transformation', 'AI & Digital Transformation | RD Global Ventures', 'Practical AI enablement, workflow automation, system integration and responsible digital transformation.'],
+    ['/services/ai-digital-transformation', 'AI Automation & Digital Transformation | RD Global Ventures', 'Practical AI automation, workflow improvement and digital transformation advisory for businesses in India and the UAE.'],
     ['/services/software-technology-development', 'Software & Technology Development | RD Global Ventures', 'Websites, digital platforms, ERP and CRM planning, software development and system integration.'],
-    ['/services/business-advisory-consultancy', 'Business Advisory & Consultancy | RD Global Ventures', 'Business strategy, market expansion planning, operating priorities and practical growth advisory.'],
+    ['/services/business-advisory-consultancy', 'Business Consultancy & Advisory | RD Global Ventures', 'Business strategy, SME growth, market-entry planning and practical management advisory from Ahmedabad, India.'],
     ['/services/corporate-management-consultancy', 'Corporate Management Consultancy | RD Global Ventures', 'Management systems, HR and administration coordination, finance processes and management reporting.'],
-    ['/services/real-estate-investment-advisory', 'Real Estate & Investment Advisory | RD Global Ventures', 'Property enquiry support, land due diligence preparation and informed real estate decision-making.'],
+    ['/services/real-estate-investment-advisory', 'Real Estate & Dholera SIR Advisory | RD Global Ventures', 'Property enquiry support and Dholera SIR land information with independent due-diligence guidance in Gujarat, India.'],
     ['/industries', 'Industries We Serve | RD Global Ventures', 'Business and technology capabilities across multiple industry sectors.'],
     ['/vision', 'Our Vision | RD Global Ventures', 'Our perspective on long-term business growth, responsible innovation and progress.'],
     ['/careers', 'Careers | RD Global Ventures', 'Career enquiries and opportunities at RD Global Ventures.'],
@@ -104,7 +104,19 @@ try {
     const graph = [{
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
-      itemListElement: breadcrumbItems
+      itemListElement: breadcrumbItems,
+      '@id': canonical + '#breadcrumb'
+    }, {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': canonical + '#webpage',
+      url: canonical,
+      name: pageTitle,
+      description: pageDescription,
+      inLanguage: 'en',
+      isPartOf: { '@id': SITE_URL + '/#website' },
+      about: { '@id': SITE_URL + '/#organization' },
+      breadcrumb: { '@id': canonical + '#breadcrumb' }
     }];
     if (url === '/') {
       graph.push({
@@ -125,7 +137,7 @@ try {
         serviceType: ['Search Engine Optimisation', 'Answer Engine Optimisation', 'Generative Engine Optimisation'],
         description: 'Technical website improvements, answer-focused content and clear business information for search and AI discovery.',
         provider: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
-        areaServed: ['India', 'United Arab Emirates']
+        areaServed: ['Ahmedabad, Gujarat, India', 'India', 'United Arab Emirates']
       });
       graph.push({
         '@context': 'https://schema.org',
