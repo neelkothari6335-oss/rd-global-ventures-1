@@ -303,7 +303,7 @@ export function Layout({children}){
       '/contact':'Contact RD Global Ventures'
     };
     const descriptions={
-      '/':'Ahmedabad-based RD Global Ventures supports business growth through digital marketing, SEO, AEO, GEO, AI automation, software development and business advisory across India and the UAE.',
+      '/':'Ahmedabad-based RD Global Ventures helps businesses with digital marketing, SEO, AEO, GEO, AI automation and business advisory across India and the UAE.',
       '/services':'Explore digital marketing, SEO, AEO, GEO, AI, software development, business consultancy and real estate advisory services.',
       '/services/seo-aeo-geo':'SEO, Answer Engine Optimisation and Generative Engine Optimisation services from Ahmedabad for businesses targeting customers across India and the UAE.',
       '/services/digital-marketing-brand-management':'Brand strategy, digital marketing, social media planning, content systems and measurable lead-generation journeys for growing businesses.',
