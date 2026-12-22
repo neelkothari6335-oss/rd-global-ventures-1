@@ -283,10 +283,10 @@ export function Layout({children}){
   useEffect(()=>{
     window.scrollTo({top:0,behavior:'auto'});
     const titles={
-      '/':'RD Global Ventures | Strategy, Innovation & Growth',
+      '/':'RD Global Ventures | Digital Growth, AI & Business Advisory',
       '/about':'About RD Global Ventures | Business Transformation',
       '/services':'Business, Digital & Technology Services | RD Global Ventures',
-      '/services/seo-aeo-geo':'SEO, AEO & GEO Services | RD Global Ventures',
+      '/services/seo-aeo-geo':'SEO, AEO & GEO Services in Ahmedabad | RD Global Ventures',
       '/services/digital-marketing-brand-management':'Digital Marketing & Brand Management | RD Global Ventures',
       '/services/ai-digital-transformation':'AI & Digital Transformation | RD Global Ventures',
       '/services/software-technology-development':'Software & Technology Development | RD Global Ventures',
@@ -303,9 +303,9 @@ export function Layout({children}){
       '/contact':'Contact RD Global Ventures'
     };
     const descriptions={
-      '/':'RD Global Ventures brings business strategy, digital innovation, technology and advisory capabilities together to help organisations establish, transform and scale.',
+      '/':'Ahmedabad-based RD Global Ventures supports business growth through digital marketing, SEO, AEO, GEO, AI automation, software development and business advisory across India and the UAE.',
       '/services':'Explore digital marketing, SEO, AEO, GEO, AI, software development, business consultancy and real estate advisory services.',
-      '/services/seo-aeo-geo':'Technical website improvements, answer-focused content and clear business information for search and AI discovery experiences.',
+      '/services/seo-aeo-geo':'SEO, Answer Engine Optimisation and Generative Engine Optimisation services from Ahmedabad for businesses targeting customers across India and the UAE.',
       '/services/digital-marketing-brand-management':'Brand strategy, digital marketing, social media planning, content systems and measurable lead-generation journeys for growing businesses.',
       '/services/ai-digital-transformation':'Practical AI enablement, workflow automation, process improvement, system integration and responsible digital transformation.',
       '/services/software-technology-development':'Website development, custom web platforms, ERP and CRM workflows, system integrations, testing and technical handover.',
