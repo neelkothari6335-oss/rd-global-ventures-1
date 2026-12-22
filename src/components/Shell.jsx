@@ -123,7 +123,7 @@ function MotionEnhancer({pathname}) {
   return null;
 }
 
-const aeoPageAnswers = {
+export const aeoPageAnswers = {
   '/': {
     title: 'RD Global Ventures: business, digital and technology support',
     intro: 'RD Global Ventures brings together business advisory, digital growth, technology and real estate information services for organisations exploring opportunities in India, the UAE and wider markets.',
