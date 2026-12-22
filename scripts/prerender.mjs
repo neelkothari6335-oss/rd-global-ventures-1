@@ -291,7 +291,7 @@ try {
         headline: article.title,
         description: article.excerpt,
         datePublished: article.date,
-        dateModified: article.date,
+        dateModified: article.updated || article.date,
         author: { '@type': 'Organization', name: article.author || SITE_NAME },
         publisher: {
           '@type': 'Organization',
