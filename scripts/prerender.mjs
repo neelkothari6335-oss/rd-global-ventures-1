@@ -165,7 +165,7 @@ try {
         name: servicePage[0],
         description: servicePage[1],
         provider: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
-        areaServed: ['India', 'United Arab Emirates']
+        areaServed: ['Ahmedabad, Gujarat, India', 'India', 'United Arab Emirates']
       });
     }
     if (url === '/services') {
