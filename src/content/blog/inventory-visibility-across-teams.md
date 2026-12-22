@@ -1,8 +1,10 @@
 ---
-title: "Inventory Visibility: Benefits, KPIs and a Cross-Team Implementation Guide"
+title: "Inventory Visibility: Benefits & KPIs | RD Global Ventures"
 date: "2026-11-30"
 updated: "2026-12-23"
 excerpt: "Learn how shared inventory visibility helps sales, operations, procurement and finance teams work from consistent stock information, with practical KPIs and ERP/CRM implementation checks."
+seo_title: "Inventory Visibility: Benefits & KPIs | RD Global Ventures"
+meta_description: "Track inventory visibility across teams with practical benefits, KPIs, ERP/CRM workflows and implementation checks for stock accuracy and fulfilment."
 category: "Custom ERP & CRM"
 author: "RD Global Ventures"
 cover: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=85"
