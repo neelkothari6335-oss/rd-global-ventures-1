@@ -234,9 +234,9 @@ export function DholeraTimes(){const[term,setTerm]=useState('');const shown=news
 function Detail({item,kind}){
   React.useEffect(()=>{
     if(!item)return;
-    document.title=item.title+' | '+kind;
+    document.title=item.seo_title||item.title+' | '+kind;
     const description=document.querySelector('meta[name=description]');
-    if(description)description.content=item.excerpt||item.title;
+    if(description)description.content=item.meta_description||item.excerpt||item.title;
     const canonical=document.querySelector('link[rel=canonical]');
     if(canonical){
       const pathname=window.location.pathname;
