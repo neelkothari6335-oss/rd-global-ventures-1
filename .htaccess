@@ -1,6 +1,15 @@
 Options -Indexes
 RewriteEngine On
 
+# Redirect legacy .html URLs to the current page URLs in one hop.
+RewriteRule ^index\.html$ https://www.rdglobalventures.com/ [R=301,L,NE]
+RewriteRule ^about\.html$ https://www.rdglobalventures.com/about/ [R=301,L,NE]
+RewriteRule ^contact\.html$ https://www.rdglobalventures.com/contact/ [R=301,L,NE]
+RewriteRule ^careers\.html$ https://www.rdglobalventures.com/careers/ [R=301,L,NE]
+RewriteRule ^dholera-sir\.html$ https://www.rdglobalventures.com/dholera-sir/ [R=301,L,NE]
+RewriteRule ^industries\.html$ https://www.rdglobalventures.com/industries/ [R=301,L,NE]
+RewriteRule ^privacy-policy\.html$ https://www.rdglobalventures.com/privacy/ [R=301,L,NE]
+
 # One canonical origin: HTTPS and www.
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} !^www\.rdglobalventures\.com$ [NC]
