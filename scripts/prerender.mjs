@@ -296,6 +296,37 @@ try {
     await writeFile(target, output);
   }
 
+  // GitHub Pages does not process Apache .htaccess rules. Emit lightweight
+  // legacy URL redirect documents so old .html links resolve on the static host.
+  const legacyRedirects = {
+    'about.html': '/about/',
+    'contact.html': '/contact/',
+    'careers.html': '/careers/',
+    'dholera-sir.html': '/dholera-sir/',
+    'industries.html': '/industries/',
+    'privacy-policy.html': '/privacy/'
+  };
+  for (const [file, destination] of Object.entries(legacyRedirects)) {
+    const target = path.join('dist', file);
+    const destinationUrl = SITE_URL + destination;
+    const redirectHtml = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="0;url=${destinationUrl}">
+<link rel="canonical" href="${destinationUrl}">
+<meta name="robots" content="noindex,follow">
+<title>Page moved | ${SITE_NAME}</title>
+</head>
+<body>
+<p>This page has moved. <a href="${destinationUrl}">Continue to the current page</a>.</p>
+<script>window.location.replace(${JSON.stringify(destinationUrl)});</script>
+</body>
+</html>`;
+    await writeFile(target, redirectHtml);
+  }
+
   console.log(`Pre-rendered ${pages.length} routes using ${SITE_URL}.`);
 
 } finally {
