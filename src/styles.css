@@ -472,3 +472,43 @@ main .legal-copy p {
   .premium-scene {display:none}
   .page-hero .eyebrow,.page-hero h1,.page-hero p {animation:none}
 }
+
+
+/* Mobile performance: prioritise first paint and remove decorative work from the main thread. */
+@media (max-width: 800px) {
+  .premium-scene {
+    display: none !important;
+  }
+
+  .hero-image {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .hero-grain {
+    display: none !important;
+  }
+
+  .page-hero,
+  .page-hero .container,
+  .page-hero .eyebrow,
+  .page-hero h1,
+  .page-hero p {
+    animation: none !important;
+  }
+
+  .motion-reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    will-change: auto !important;
+  }
+
+  .service-card,
+  .industry-card,
+  .article-card,
+  .hero-image {
+    backface-visibility: visible;
+  }
+}

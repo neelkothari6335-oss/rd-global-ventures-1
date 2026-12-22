@@ -102,7 +102,8 @@ export function Footer(){
 function MotionEnhancer({pathname}) {
   const reduceMotion = useReducedMotion();
   useEffect(() => {
-    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    // Keep scroll-triggered reveal work off smaller touch devices; the content remains fully visible.
+    if (reduceMotion || window.matchMedia('(max-width: 800px)').matches || !('IntersectionObserver' in window)) return;
     const selector = 'main .page-hero .container > *, main .section-pad, main section:not(.hero):not(.page-hero), main .service-card, main .industry-card, main .article-card, main .service-row, main .faq-item, main .contact-detail, main .stat-strip > div, main .section-heading, main .cta-inner > *, main .split-layout > *';
     const unique = [...new Set(document.querySelectorAll(selector))];
     const controls = [];
@@ -358,7 +359,16 @@ export function Reveal({children,className='',delay=0}){
 
 export function PremiumScene({variant="hero"}) {
   const reduceMotion=useReducedMotion();
+  const [isMobile,setIsMobile]=useState(false);
   const sceneRef=useRef(null);
+  useEffect(()=>{
+    const media=window.matchMedia('(max-width: 800px)');
+    const update=()=>setIsMobile(media.matches);
+    update();
+    media.addEventListener('change',update);
+    return()=>media.removeEventListener('change',update);
+  },[]);
+  const shouldAnimate=!reduceMotion&&!isMobile;
   const px=useMotionValue(0);
   const py=useMotionValue(0);
   const sx=useSpring(px,{stiffness:90,damping:22,mass:.7});
@@ -366,7 +376,7 @@ export function PremiumScene({variant="hero"}) {
   const rotateY=useTransform(sx,[-1,1],[-13,13]);
   const rotateX=useTransform(sy,[-1,1],[10,-10]);
   useEffect(()=>{
-    if(reduceMotion||!sceneRef.current) return;
+    if(!shouldAnimate||!sceneRef.current) return;
     const surface=sceneRef.current.parentElement;
     if(!surface) return;
     const onMove=(event)=>{
@@ -378,11 +388,11 @@ export function PremiumScene({variant="hero"}) {
     surface.addEventListener('pointermove',onMove,{passive:true});
     surface.addEventListener('pointerleave',reset,{passive:true});
     return()=>{surface.removeEventListener('pointermove',onMove);surface.removeEventListener('pointerleave',reset)};
-  },[reduceMotion,px,py]);
+  },[shouldAnimate,px,py]);
   return <div ref={sceneRef} className={`premium-scene premium-scene-${variant}`} aria-hidden="true">
-    <motion.div className="premium-scene-orbit" style={reduceMotion?{}:{rotateX,rotateY}} animate={reduceMotion?{}:{rotateZ:[0,360]}} transition={{rotateZ:{duration:64,repeat:Infinity,ease:"linear"}}}>
+    <motion.div className="premium-scene-orbit" style={shouldAnimate?{rotateX,rotateY}:{}} animate={shouldAnimate?{rotateZ:[0,360]}:{}} transition={{rotateZ:{duration:64,repeat:Infinity,ease:"linear"}}}>
       <motion.svg viewBox="0 0 600 600" className="premium-orbit-svg" initial={false}>
-        <motion.circle cx="300" cy="300" r="238" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="3 12" initial={{pathLength:0,opacity:.2}} animate={{pathLength:1,opacity:.7}} transition={{duration:2.4,ease:[.22,1,.36,1]}}/>
+        <motion.circle cx="300" cy="300" r="238" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="3 12" initial={false} animate={shouldAnimate?{pathLength:1,opacity:.7}:{pathLength:1,opacity:.45}} transition={{duration:2.4,ease:[.22,1,.36,1]}}/>
         <motion.circle cx="300" cy="300" r="184" fill="none" stroke="currentColor" strokeWidth="1.2" initial={{pathLength:0}} animate={{pathLength:1}} transition={{duration:3,delay:.2,ease:"easeInOut"}}/>
         <motion.circle cx="300" cy="300" r="118" fill="none" stroke="currentColor" strokeWidth="1" opacity=".55" initial={{scale:.7,opacity:0}} animate={{scale:[.7,1,1],opacity:[0,.7,.45]}} transition={{duration:2.2,ease:"easeOut"}}/>
         <motion.path d="M300 38V562 M38 300H562 M115 115L485 485 M485 115L115 485" fill="none" stroke="currentColor" strokeWidth="1" opacity=".5" initial={{pathLength:0}} animate={{pathLength:1}} transition={{duration:2.6,delay:.35,ease:"easeInOut"}}/>
