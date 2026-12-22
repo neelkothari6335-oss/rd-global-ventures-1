@@ -17,6 +17,7 @@ try {
   const { render } = await vite.ssrLoadModule('/src/ssr.jsx');
   const { blogs, news } = await vite.ssrLoadModule('/src/pages/Pages.jsx');
   const { services, industries } = await vite.ssrLoadModule('/src/data.js');
+  const { aeoPageAnswers } = await vite.ssrLoadModule('/src/components/Shell.jsx');
   const template = await readFile('dist/index.html', 'utf8');
 
   const pages = [
@@ -194,72 +195,7 @@ try {
       });
     }
 
-    const answerContent = {
-      '/': [
-        ['What does RD Global Ventures help businesses with?', 'The company website describes capabilities across digital marketing and brand management, SEO, AEO and GEO, AI and digital transformation, software and technology development, business advisory, corporate management consultancy and real estate advisory.'],
-        ['Who can enquire about RD Global Ventures services?', 'Startups, small and medium-sized businesses and established organisations can enquire about services relevant to their sector, goals and operating requirements.']
-      ],
-      '/about': [
-        ['Where does RD Global Ventures work?', 'The company communicates an India and UAE focus with global clientele. Enquiries should outline the target market and support required so scope and availability can be discussed.'],
-        ['What is the approach of RD Global Ventures?', 'The stated approach is to understand business objectives, identify relevant opportunities, define practical priorities and align suitable services or professional partners to the requirement.']
-      ],
-      '/services': [
-        ['What services does RD Global Ventures provide?', 'The service portfolio includes digital marketing and brand management; SEO, AEO and GEO; AI and digital transformation; software and technology development; business advisory; corporate management consultancy; and real estate and investment advisory.'],
-        ['How do I choose the right service?', 'Share your business objective, industry, target geography, current challenges and expected outcome. The appropriate scope can then be discussed before work begins.']
-      ],
-      '/services/digital-marketing-brand-management': [
-        ['What digital marketing services does RD Global Ventures provide?', 'The website describes brand strategy, social media, content planning, digital presence development and lead-generation support, alongside SEO, AEO and GEO capabilities.'],
-        ['Who can benefit from digital marketing support?', 'Startups, SMEs and established organisations can explore support based on their audience, sector, target locations, current channels and measurable business objectives.']
-      ],
-      '/services/ai-digital-transformation': [
-        ['What business processes can AI automation support?', 'Depending on suitability and controls, businesses may assess enquiry routing, document handling, reporting, customer-support triage, reminders and repetitive administrative workflows.'],
-        ['How should a business start an AI transformation project?', 'Begin with a clearly defined process, baseline measures, data and privacy requirements, human review points, integration needs and a limited pilot before considering wider rollout.']
-      ],
-      '/services/software-technology-development': [
-        ['What software solutions can RD Global Ventures discuss?', 'Enquiries may cover business websites, web platforms, ERP or CRM workflows, integrations and tailored software requirements. Final scope depends on discovery, technical feasibility and agreed specifications.'],
-        ['What should be prepared before starting software development?', 'Outline users, business workflows, required features, integrations, data access, security needs, reporting, budget range and acceptance criteria.']
-      ],
-      '/services/business-advisory-consultancy': [
-        ['What does business advisory support cover?', 'A consultancy discussion can cover business objectives, operating challenges, market opportunities, growth priorities, execution planning and performance measures.'],
-        ['Who should consider business consultancy?', 'Founders, startups, SMEs and established organisations can enquire when they need structured thinking around growth, market expansion or business operations.']
-      ],
-      '/services/corporate-management-consultancy': [
-        ['What areas can corporate management consultancy address?', 'Depending on the engagement, discussions may cover operating procedures, role clarity, HR and administration coordination, finance workflows, management information and review routines.'],
-        ['Does RD Global Ventures replace regulated professionals?', 'No. Regulated legal, accounting and other specialist work should be handled by appropriately qualified and authorised professionals. Any coordination role should be clearly scoped.']
-      ],
-      '/services/real-estate-investment-advisory': [
-        ['What real estate requirements can I discuss with RD Global Ventures?', 'You can enquire about property buying or selling assistance, residential or commercial property requirements, industrial land information, development considerations and due-diligence coordination. Availability and scope must be confirmed.'],
-        ['Are property returns or appreciation guaranteed?', 'No. Property values and investment outcomes are uncertain. Independently verify title, ownership, zoning, permitted use, approvals, access, utilities, costs and current status with qualified professionals.']
-      ],
-      '/industries': [
-        ['Which industries does RD Global Ventures work with?', 'The listed sectors include IT and software, real estate and infrastructure, healthcare and wellness, luxury retail, hospitality and tourism, gems and jewellery, retail and FMCG, legal and advocacy, and startups and emerging businesses.'],
-        ['Are solutions identical for every industry?', 'No. The relevant scope should reflect the sector, operating model, customer journey, compliance needs and business objectives.']
-      ],
-      '/dholera-sir': [
-        ['What is Dholera SIR?', 'Dholera Special Investment Region is a planned industrial and urban development region in Gujarat. For current project status, infrastructure progress, planning and approvals, consult relevant official authorities and primary records.'],
-        ['What should buyers verify before considering land in Dholera?', 'Independently check title and ownership, survey and parcel boundaries, zoning, permitted use, approvals, access, utilities, encumbrances, transaction costs and the latest official records. Do not rely on projected returns or unverified claims.']
-      ],
-      '/dholera-times': [
-        ['What information should a Dholera development update include?', 'A useful update should state its publication date, identify the original source, distinguish confirmed facts from proposals or targets and link to relevant official documentation where available.'],
-        ['Can a news update confirm that a specific land parcel is suitable?', 'No. General development news does not establish title, zoning, permitted use, approvals or suitability of an individual parcel. Those require separate verification.']
-      ],
-      '/blog': [
-        ['What topics are covered in the RD Global Ventures journal?', 'Topics include SEO, AEO and GEO, digital marketing, AI workflows, software and business systems, management, industry operations and property due diligence.'],
-        ['How should readers use business and property articles?', 'Use articles as general information, review their dates and sources, and obtain current professional advice for decisions involving legal, financial, technical or property matters.']
-      ],
-      '/contact': [
-        ['How can I contact RD Global Ventures?', 'Email contact@rdglobalventures.com, call +91 99988 17831 or use the contact page to prepare an enquiry through WhatsApp. Review the message and send it to complete the enquiry.'],
-        ['What information should I include in an enquiry?', 'Include your name, business or organisation, location, service of interest, main objective, current challenge and preferred way to be contacted. Avoid sending sensitive personal or financial information in an initial enquiry.']
-      ],
-      '/vision': [
-        ['What principles guide RD Global Ventures?', 'The website highlights practical innovation, responsible advice, transparent communication and long-term business relationships.'],
-        ['How does RD Global Ventures approach business change?', 'The stated perspective is to consider people, decisions, processes and technology together, then identify practical priorities aligned with the organisation’s objectives.']
-      ],
-      '/careers': [
-        ['How can I apply for an opportunity at RD Global Ventures?', 'Review the current openings on the Careers page and follow the application instructions shown there. The page explains that applications are prepared through the applicant’s email application.'],
-        ['Are internships a guarantee of employment?', 'No. An internship or experience opportunity does not guarantee a job or placement. Applicants should review the duration, compensation status, responsibilities and certificate terms before accepting.']
-      ]
-    }[url];
+    const answerContent = aeoPageAnswers[url]?.items;
     if (answerContent && !['/services/seo-aeo-geo', '/faqs'].includes(url)) {
       graph.push({
         '@context': 'https://schema.org',
